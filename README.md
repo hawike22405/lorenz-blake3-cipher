@@ -9,6 +9,7 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 
 - [Project report and documentation](#project-report-and-documentation)
 - [Flowchart](#flowchart)
+- [Hybrid CPU/CUDA evaluation](#hybrid-cpucuda-evaluation)
 - [Quick start](#quick-start)
 - [Windows install](#windows)
 - [Encrypt your own image](#encrypt-your-own-image)
@@ -30,6 +31,14 @@ Step-by-step install and usage flowcharts with copy-paste commands. Click your o
 - [Windows flowchart](https://raw.githubusercontent.com/hawike22405/lorenz-blake3-cipher/master/docs/flowcharts/flowchart-windows.png)
 - [Linux flowchart](https://raw.githubusercontent.com/hawike22405/lorenz-blake3-cipher/master/docs/flowcharts/flowchart-linux.png)
 - [macOS flowchart](https://raw.githubusercontent.com/hawike22405/lorenz-blake3-cipher/master/docs/flowcharts/flowchart-macos.png)
+
+## Hybrid CPU/CUDA evaluation
+
+The December 2026 update adds an isolated [CPU/CUDA functional benchmark](evaluation/hybrid/README.md) with resource-aware image concurrency, SQLite checkpoints and CSV exports. The existing CLI remains available.
+
+On the 22-image sample, the optimized concurrent CPU run took **7.793 s (5.92x)** versus 46.104 s for the reference. The CPU/CUDA run took **11.036 s (4.18x)**. All four backends matched their reference output digests on this sample. The original full CPU evaluation covered 10,476 images from six datasets; updated full-run results are pending.
+
+See the [research progress and benchmark limitations](docs/hybrid-evaluation-progress.md) for the hardware configuration, dataset breakdown, reproducibility instructions and measured results.
 
 ## Quick start
 
