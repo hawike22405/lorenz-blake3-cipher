@@ -9,7 +9,6 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,14 +17,8 @@ from inputs import decode
 
 
 def timed(cmd):
-    start = time.perf_counter_ns()
-    with subprocess.Popen(cmd, stdout=subprocess.DEVNULL) as child:
-        _, status, usage = os.wait4(child.pid, 0)
-        child.returncode = os.waitstatus_to_exitcode(status)
-    elapsed = (time.perf_counter_ns() - start) / 1e9
-    if child.returncode:
-        raise subprocess.CalledProcessError(child.returncode, cmd)
-    return elapsed, usage.ru_maxrss
+    timer = Path(__file__).with_name("measure_cli.py")
+    return json.loads(subprocess.check_output([sys.executable, timer, *cmd], text=True))
 
 
 def benchmark(row, args, folder, trial, name, shape, raster):
