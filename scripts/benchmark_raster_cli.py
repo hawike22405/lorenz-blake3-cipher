@@ -91,7 +91,7 @@ def main():
                 for name in algorithms[offset:] + algorithms[:offset]:
                     result = benchmark(row, args, folder, trial+1, name, shape, raster)
                     if writer is None:
-                        writer = csv.DictWriter(out, fieldnames=result)
+                        writer = csv.DictWriter(out, fieldnames=result, lineterminator="\n")
                         writer.writeheader()
                     writer.writerow(result)
                     out.flush()
