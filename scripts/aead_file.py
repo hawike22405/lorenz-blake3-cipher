@@ -1,47 +1,67 @@
 #!/usr/bin/env python3
-"""Small AES-256-GCM file wrapper; separate format, never the research cipher."""
-import argparse, os
+"""File encryption baselines with a 64 MiB plaintext limit and exclusive output."""
+import argparse
+import os
 from pathlib import Path
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-MAGIC = b'AESFILE1'
+
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
+
+FORMATS = {
+    "aes-gcm": (b"AESFILE1", AESGCM),
+    "chacha20-poly1305": (b"CCPFILE1", ChaCha20Poly1305),
+}
 LIMIT = 64 * 1024 * 1024
+HEADER_SIZE = 20
+OVERHEAD = HEADER_SIZE + 16
+
 
 def read_bounded(path, limit):
-    # Bound the read itself, including when a file changes after opening.
-    with path.open('rb') as f:
-        data = f.read(limit + 1)
+    with path.open("rb") as stream:
+        data = stream.read(limit + 1)
     if len(data) > limit:
-        raise ValueError(f'input exceeds {limit} bytes')
+        raise ValueError(f"input exceeds {limit} bytes")
     return data
+
 
 def write_private_new(path, data):
     fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    with os.fdopen(fd, 'wb') as f:
-        f.write(data)
+    with os.fdopen(fd, "wb") as stream:
+        stream.write(data)
+
 
 def main():
-    a=argparse.ArgumentParser(description=__doc__)
-    a.add_argument('operation', choices=['keygen','encrypt','decrypt'])
-    a.add_argument('--key',required=True,type=Path)
-    a.add_argument('--input',type=Path);a.add_argument('--output',type=Path)
-    x=a.parse_args()
-    if x.operation=='keygen':
-        write_private_new(x.key, AESGCM.generate_key(bit_length=256))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=["keygen", "encrypt", "decrypt"])
+    parser.add_argument("--algorithm", choices=FORMATS, default="aes-gcm")
+    parser.add_argument("--key", required=True, type=Path)
+    parser.add_argument("--input", type=Path)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.operation == "keygen":
+        write_private_new(args.key, os.urandom(32))
         return
-    if not x.input or not x.output:a.error('--input and --output are required')
-    k=read_bounded(x.key,32)
-    if len(k)!=32:a.error('key must be exactly 32 bytes')
-    b=read_bounded(x.input, LIMIT if x.operation=='encrypt' else LIMIT+36)
-    if x.operation=='encrypt':
-        if len(b)>LIMIT:a.error('plaintext exceeds 64 MiB policy')
-        header=MAGIC+os.urandom(12)
-        out=header+AESGCM(k).encrypt(header[8:],b,header)
+    if args.input is None or args.output is None:
+        parser.error("--input and --output are required")
+    key = read_bounded(args.key, 32)
+    if len(key) != 32:
+        parser.error("key must be exactly 32 bytes")
+    magic, constructor = FORMATS[args.algorithm]
+    cipher = constructor(key)
+    if args.operation == "encrypt":
+        data = read_bounded(args.input, LIMIT)
+        nonce = os.urandom(12)
+        header = magic + nonce
+        output = header + cipher.encrypt(nonce, data, header)
     else:
-        if len(b)<36 or b[:8]!=MAGIC:a.error('invalid AESFILE1 container')
-        out=AESGCM(k).decrypt(b[8:20],b[20:],b[:20])
-    # No output exists until decryption authentication has succeeded; never overwrite.
-    write_private_new(x.output,out)
-if __name__=='__main__':
-    try:main()
-    except Exception as e:
-        raise SystemExit(f'operation failed: {type(e).__name__}: {e}')
+        data = read_bounded(args.input, LIMIT + OVERHEAD)
+        if len(data) < OVERHEAD or data[:8] != magic:
+            parser.error(f"invalid {magic.decode()} container")
+        output = cipher.decrypt(data[8:HEADER_SIZE], data[HEADER_SIZE:], data[:HEADER_SIZE])
+    write_private_new(args.output, output)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        raise SystemExit(f"operation failed: {type(exc).__name__}: {exc}") from exc

@@ -40,6 +40,7 @@ const MAGIC: &[u8; 8] = b"LRZIMG02";
 pub const HEADER_SIZE: usize = 81;
 /// Authentication tag size in bytes (BLAKE3 output).
 const TAG_SIZE: usize = 32;
+pub const CONTAINER_OVERHEAD: usize = HEADER_SIZE + TAG_SIZE;
 // Fixed Lorenz parameters (public, constant). These are NOT secret.
 const LORENZ_SIGMA: i64 = 10;
 const LORENZ_RHO: i64 = 28;
