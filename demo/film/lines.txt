@@ -1,0 +1,38 @@
+*intro|Look at the light in Chelsea’s eye.
+origin|Podder and Deb explored rearranging rows and columns. This experiment works on bytes and checks what comes back before it releases a picture.
+host|We recorded the Rust program on a laptop. The processor did the encryption. The terminal replays are slowed down so you can follow them.
+photo|Chelsea belongs to a public collection of test images. On disk, this is a compressed PNG.
+*zoom|Up close, a pixel is just three numbers. One byte for each color.
+bytes|In this patch, the red sample is one hundred and fifty-eight. Green is one hundred and twenty-three. Blue is sixty-five.
+*planes|Read the colors in order, across every row, and the whole picture takes four hundred and five thousand, nine hundred bytes.
+curve|We gave it a public starting value for this shot. After a thousand steps, we kept the next four thousand and ninety-six.
+*curve|Fixed-point arithmetic makes this path repeatable. The secret comes from a key.
+mask|For the real run, the program draws a fresh nonce and initialization vector. The nonce helps derive separate keys and a starting value.
+mask|Keyed BLAKE3 takes a label, the vector and bytes from the trajectory. Its output supplies a mask as long as the picture.
+pipeline|The program combines the mask with the image and substitutes byte values. Then it shuffles their positions.
+pipeline|Feedback passes through the sequence in both directions. A final mix with the initialization vector completes the payload.
+*encrypt|Watch the actual Rust command finish. Now we can lay out the encrypted bytes in the same rectangle.
+reveal|The dividing line compares the two buffers. The command only reports the finished result.
+*pack|The container keeps the dimensions visible. A tag authenticates the header and the encrypted bytes together.
+pack|The extra hundred and thirteen bytes include the nonce, the initialization vector, and the tag.
+*hist|The original favors certain values. On the same scale the encrypted counts look almost level.
+hist|That’s what the entropy estimate captures. It describes how often each byte value occurs.
+corr|In Chelsea’s photograph, nearby pixels tend to have similar colors. In this payload the linear correlations are close to zero.
+time|The stopwatch includes launching the program and reading and writing files. We decoded the photograph separately.
+verify|First we ask the program to check the tag on its own. The exit status is zero.
+*accept|With the right key, decryption checks the tag again, reverses the transformations, and writes the picture.
+*equal|We compared every byte. Zero differences.
+hash|The two raster digests match as well. With zero squared error, the peak signal to noise ratio is infinite.
+*reject|Keep the file. Change only the key. This time, authentication fails.
+*compare|The same container gives us two outcomes. An exact copy on the left. No image on the right.
+*tamper|Change one payload byte in a separate copy, and even the original key fails the check.
+population|Now we leave this one photograph and turn to an earlier evaluation across six collections.
+population|One collection supplies most of the images. A much smaller set of camera files supplies most of the decoded bytes.
+archive|All ten thousand four hundred and seventy-six records report exact recovery. Each also records rejection for three separate changes.
+archive|For the camera files, recovery means eight-bit color samples. It leaves out the sensor mosaic.
+ranges|These are distributions across the archived images. The middle mark is the median.
+ranges|The paired measures describe how many bytes changed, and by how much. Only the controlled trials appear here.
+findings|The historical average gives every picture one vote. A different weighting gives a different answer.
+*limits|These are measured results. They don’t prove security.
+limits|What the Lorenz component adds on its own remains an open question.
+end|The repository includes the commands, the measurements and the footage you need to follow this run.

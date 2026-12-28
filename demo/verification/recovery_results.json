@@ -1,0 +1,8 @@
+{
+  "equal": true,
+  "unequal_bytes": 0,
+  "original_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+  "recovered_sha256": "416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031",
+  "mse": 0,
+  "psnr_db": "infinity"
+}

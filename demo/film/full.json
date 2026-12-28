@@ -1,0 +1,395 @@
+[
+  {
+    "name": "intro",
+    "start": 0,
+    "cues": [
+      {
+        "start": 0.83,
+        "end": 2.763,
+        "text": "Look at the light in Chelsea’s eye."
+      }
+    ],
+    "end": 8
+  },
+  {
+    "name": "origin",
+    "start": 8,
+    "cues": [
+      {
+        "start": 8.32,
+        "end": 17.941,
+        "text": "Podder and Deb explored rearranging rows and columns. This experiment works on bytes and checks what comes back before it releases a picture."
+      }
+    ],
+    "end": 18.5
+  },
+  {
+    "name": "host",
+    "start": 18.5,
+    "cues": [
+      {
+        "start": 18.82,
+        "end": 27.488,
+        "text": "We recorded the Rust program on a laptop. The processor did the encryption. The terminal replays are slowed down so you can follow them."
+      }
+    ],
+    "end": 28.1
+  },
+  {
+    "name": "photo",
+    "start": 28.1,
+    "cues": [
+      {
+        "start": 28.42,
+        "end": 34.991,
+        "text": "Chelsea belongs to a public collection of test images. On disk, this is a compressed PNG."
+      }
+    ],
+    "end": 35.6
+  },
+  {
+    "name": "zoom",
+    "start": 35.6,
+    "cues": [
+      {
+        "start": 35.92,
+        "end": 40.059,
+        "text": "Up close, a pixel is just three numbers. One byte for each color."
+      }
+    ],
+    "end": 41.6
+  },
+  {
+    "name": "bytes",
+    "start": 41.6,
+    "cues": [
+      {
+        "start": 41.92,
+        "end": 49.456,
+        "text": "In this patch, the red sample is one hundred and fifty-eight. Green is one hundred and twenty-three. Blue is sixty-five."
+      }
+    ],
+    "end": 50.1
+  },
+  {
+    "name": "planes",
+    "start": 50.1,
+    "cues": [
+      {
+        "start": 50.42,
+        "end": 58.228,
+        "text": "Read the colors in order, across every row, and the whole picture takes four hundred and five thousand, nine hundred bytes."
+      }
+    ],
+    "end": 58.8
+  },
+  {
+    "name": "curve",
+    "start": 58.8,
+    "cues": [
+      {
+        "start": 59.12,
+        "end": 66.709,
+        "text": "We gave it a public starting value for this shot. After a thousand steps, we kept the next four thousand and ninety-six."
+      },
+      {
+        "start": 67.62,
+        "end": 72.463,
+        "text": "Fixed-point arithmetic makes this path repeatable. The secret comes from a key."
+      }
+    ],
+    "end": 73.3
+  },
+  {
+    "name": "mask",
+    "start": 73.3,
+    "cues": [
+      {
+        "start": 73.62,
+        "end": 82.665,
+        "text": "For the real run, the program draws a fresh nonce and initialization vector. The nonce helps derive separate keys and a starting value."
+      },
+      {
+        "start": 83.62,
+        "end": 91.385,
+        "text": "Keyed BLAKE3 takes a label, the vector and bytes from the trajectory. Its output supplies a mask as long as the picture."
+      }
+    ],
+    "end": 92.0
+  },
+  {
+    "name": "pipeline",
+    "start": 92.0,
+    "cues": [
+      {
+        "start": 92.32,
+        "end": 98.997,
+        "text": "The program combines the mask with the image and substitutes byte values. Then it shuffles their positions."
+      },
+      {
+        "start": 99.92,
+        "end": 107.301,
+        "text": "Feedback passes through the sequence in both directions. A final mix with the initialization vector completes the payload."
+      }
+    ],
+    "end": 107.9
+  },
+  {
+    "name": "encrypt",
+    "start": 107.9,
+    "cues": [
+      {
+        "start": 108.22,
+        "end": 114.62,
+        "text": "Watch the actual Rust command finish. Now we can lay out the encrypted bytes in the same rectangle."
+      }
+    ],
+    "end": 115.2
+  },
+  {
+    "name": "reveal",
+    "start": 115.2,
+    "cues": [
+      {
+        "start": 115.52,
+        "end": 121.195,
+        "text": "The dividing line compares the two buffers. The command only reports the finished result."
+      }
+    ],
+    "end": 121.8
+  },
+  {
+    "name": "pack",
+    "start": 121.8,
+    "cues": [
+      {
+        "start": 122.12,
+        "end": 128.643,
+        "text": "The container keeps the dimensions visible. A tag authenticates the header and the encrypted bytes together."
+      },
+      {
+        "start": 129.52,
+        "end": 135.565,
+        "text": "The extra hundred and thirteen bytes include the nonce, the initialization vector, and the tag."
+      }
+    ],
+    "end": 136.2
+  },
+  {
+    "name": "hist",
+    "start": 136.2,
+    "cues": [
+      {
+        "start": 136.52,
+        "end": 142.625,
+        "text": "The original favors certain values. On the same scale the encrypted counts look almost level."
+      },
+      {
+        "start": 143.52,
+        "end": 149.387,
+        "text": "That’s what the entropy estimate captures. It describes how often each byte value occurs."
+      }
+    ],
+    "end": 150.0
+  },
+  {
+    "name": "corr",
+    "start": 150.0,
+    "cues": [
+      {
+        "start": 150.32,
+        "end": 158.555,
+        "text": "In Chelsea’s photograph, nearby pixels tend to have similar colors. In this payload the linear correlations are close to zero."
+      }
+    ],
+    "end": 159.2
+  },
+  {
+    "name": "time",
+    "start": 159.2,
+    "cues": [
+      {
+        "start": 159.52,
+        "end": 166.219,
+        "text": "The stopwatch includes launching the program and reading and writing files. We decoded the photograph separately."
+      }
+    ],
+    "end": 166.8
+  },
+  {
+    "name": "verify",
+    "start": 166.8,
+    "cues": [
+      {
+        "start": 167.12,
+        "end": 172.475,
+        "text": "First we ask the program to check the tag on its own. The exit status is zero."
+      }
+    ],
+    "end": 173.1
+  },
+  {
+    "name": "accept",
+    "start": 173.1,
+    "cues": [
+      {
+        "start": 173.42,
+        "end": 179.649,
+        "text": "With the right key, decryption checks the tag again, reverses the transformations, and writes the picture."
+      }
+    ],
+    "end": 180.2
+  },
+  {
+    "name": "equal",
+    "start": 180.2,
+    "cues": [
+      {
+        "start": 180.52,
+        "end": 183.267,
+        "text": "We compared every byte. Zero differences."
+      }
+    ],
+    "end": 184.7
+  },
+  {
+    "name": "hash",
+    "start": 184.7,
+    "cues": [
+      {
+        "start": 185.02,
+        "end": 192.197,
+        "text": "The two raster digests match as well. With zero squared error, the peak signal to noise ratio is infinite."
+      }
+    ],
+    "end": 192.8
+  },
+  {
+    "name": "reject",
+    "start": 192.8,
+    "cues": [
+      {
+        "start": 193.12,
+        "end": 197.643,
+        "text": "Keep the file. Change only the key. This time, authentication fails."
+      }
+    ],
+    "end": 198.2
+  },
+  {
+    "name": "compare",
+    "start": 198.2,
+    "cues": [
+      {
+        "start": 198.52,
+        "end": 204.726,
+        "text": "The same container gives us two outcomes. An exact copy on the left. No image on the right."
+      }
+    ],
+    "end": 205.3
+  },
+  {
+    "name": "tamper",
+    "start": 205.3,
+    "cues": [
+      {
+        "start": 205.62,
+        "end": 211.039,
+        "text": "Change one payload byte in a separate copy, and even the original key fails the check."
+      }
+    ],
+    "end": 211.6
+  },
+  {
+    "name": "population",
+    "start": 211.6,
+    "cues": [
+      {
+        "start": 211.92,
+        "end": 217.744,
+        "text": "Now we leave this one photograph and turn to an earlier evaluation across six collections."
+      },
+      {
+        "start": 218.62,
+        "end": 226.023,
+        "text": "One collection supplies most of the images. A much smaller set of camera files supplies most of the decoded bytes."
+      }
+    ],
+    "end": 226.6
+  },
+  {
+    "name": "archive",
+    "start": 226.6,
+    "cues": [
+      {
+        "start": 226.92,
+        "end": 236.477,
+        "text": "All ten thousand four hundred and seventy-six records report exact recovery. Each also records rejection for three separate changes."
+      },
+      {
+        "start": 237.42,
+        "end": 243.543,
+        "text": "For the camera files, recovery means eight-bit color samples. It leaves out the sensor mosaic."
+      }
+    ],
+    "end": 244.1
+  },
+  {
+    "name": "ranges",
+    "start": 244.1,
+    "cues": [
+      {
+        "start": 244.42,
+        "end": 249.647,
+        "text": "These are distributions across the archived images. The middle mark is the median."
+      },
+      {
+        "start": 250.52,
+        "end": 257.496,
+        "text": "The paired measures describe how many bytes changed, and by how much. Only the controlled trials appear here."
+      }
+    ],
+    "end": 258.1
+  },
+  {
+    "name": "findings",
+    "start": 258.1,
+    "cues": [
+      {
+        "start": 258.42,
+        "end": 264.201,
+        "text": "The historical average gives every picture one vote. A different weighting gives a different answer."
+      }
+    ],
+    "end": 264.8
+  },
+  {
+    "name": "limits",
+    "start": 264.8,
+    "cues": [
+      {
+        "start": 265.12,
+        "end": 268.384,
+        "text": "These are measured results. They don’t prove security."
+      },
+      {
+        "start": 269.62,
+        "end": 273.972,
+        "text": "What the Lorenz component adds on its own remains an open question."
+      }
+    ],
+    "end": 274.6
+  },
+  {
+    "name": "end",
+    "start": 274.6,
+    "cues": [
+      {
+        "start": 274.92,
+        "end": 281.043,
+        "text": "The repository includes the commands, the measurements and the footage you need to follow this run."
+      }
+    ],
+    "end": 281.6
+  }
+]

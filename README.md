@@ -7,8 +7,23 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 > **Research prototype. Not for real data.**
 > There is no security proof, no third-party cryptanalysis, and the statistics reported here do not establish confidentiality or integrity. For practical protection use `scripts/aead_file.py` (AES-256-GCM) or an audited encryption product.
 
+## Recorded demonstration
+
+[![A photograph turns into ciphertext. Key A recovers the picture, while key B leaves the output empty.](demo/output/lorenz_blake3_preview.gif)](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
+
+**[Watch the 85-second film](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)** · [Research walkthrough · 4:42](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_full_demo.mp4) · [Transcript](demo/narration.md) · [English captions](demo/subtitles/)
+
+The Rust CLI encrypts the 405,900 decoded bytes of a photograph. A tag covers the public image geometry and the encrypted payload. With the correct key, every recovered byte matched. A different key and a changed copy each returned exit 1 and produced no image.
+
+The research cut follows one pixel into the byte buffer, visualizes a public fixed-point Lorenz trajectory and separately reviews the historical 10,476-image evaluation.
+
+[<img src="demo/output/lorenz_blake3_thumbnail.png" width="420" alt="One image, two keys. Open the flagship film.">](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
+
+[Reproduce the film](demo/README.md) · [Measured statistics](demo/analytics/statistics.json) · [Recorded commands](demo/verification/execution_log.txt) · [Quality and limits](demo/QUALITY.md)
+
 ## Contents
 
+- [Recorded demonstration](#recorded-demonstration)
 - [Project report and documentation](#project-report-and-documentation)
 - [Flowchart](#flowchart)
 - [Hybrid CPU/CUDA evaluation](#hybrid-cpucuda-evaluation)
