@@ -1,0 +1,15 @@
+metric,scheme,denominator,value
+encrypt_s,dataset-balanced,6,0.4800810852376321
+encrypt_s,image-weighted,10476,0.16482784268604428
+decrypt_s,dataset-balanced,6,0.33829883359553453
+decrypt_s,image-weighted,10476,0.0542039839460672
+decode_s,dataset-balanced,6,0.21855366390641479
+decode_s,image-weighted,10476,0.034441667624252804
+total_s,dataset-balanced,6,2.3097713986038055
+total_s,image-weighted,10476,0.5196201370626422
+encrypt_MB_s,dataset-balanced,6,8.521648578942507
+encrypt_MB_s,image-weighted,10476,3.0531475452979935
+encrypt_MB_s,total MB divided by total operation seconds,1726.736479979,10.931301385507044
+decrypt_MB_s,dataset-balanced,6,48.44566498857059
+decrypt_MB_s,image-weighted,10476,54.78303546652751
+decrypt_MB_s,total MB divided by total operation seconds,567.840935819,33.24078220739017

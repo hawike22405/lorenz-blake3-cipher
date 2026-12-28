@@ -1,0 +1,9 @@
+# Evidence audit
+
+The project workspace contains a university report, a reference manuscript, several IEEE drafts and figure sets, two evaluation implementations, six source archives and a separate Git clone. The original clone was on master at 8a2d1f9 with untracked user work. The update checkout was clean at 9191fa8. Its tracked tree (50c0f696f53cb362e76756b0f2e82855c5a78b2f) matches published merge a7c90f4. A separate worktree contains this audit. The actual supplied PDF title is *Lorenz–BLAKE3 Image Encryption: Recovery and Integrity Checks on 10,476 Images*.
+
+The manuscript-associated database is Dataset Evaluation Hybrid/results/research-hybrid-full/experiments.db. The CPU results/full directory holds 10,000 rows. The CPU full_backup_20261220_161229 directory holds a different complete run. Pooling these runs would double count inputs. Configuration hashes identify the archived evaluator and worker independently of the public Git tree.
+
+Six archives reconciled to 10,476 records, including 10,159 grayscale images and 317 RGB. The recorded geometry gives 18,875,476,876 decoded bytes. A new decoding pass reproduced all historical input digests, dimensions, byte counts and modes, including every DNG member. The 11,110 channel rows count grayscale once and RGB three times. There are 10,470 distinct recorded decoded digests. Repeated content across distinct members matters when interpreting independence. Every historical row records success, zero MSE, positive infinite PSNR and each of three rejection checks. Original ciphertext and recovered buffers are unavailable for a fresh byte comparison on every historical row.
+
+The university report and existing image panels remain local. The original license includes a placeholder copyright holder. The maintainers must confirm the holder before replacing it. The software contributor attribution in CITATION.cff is distinct from manuscript authorship.

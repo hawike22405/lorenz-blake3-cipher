@@ -41,7 +41,7 @@ CPU optimizations include buffered BLAKE3 output reads and 32-bit permutation in
 
 A separate local integration bridge ran the original research harness using the optimized CUDA-enabled implementation. Its six-image check completed in 14.936 s, with one image from each dataset and zero processing failures. The baseline comparison matched the six non-timing image records, and rerunning the check correctly restored completed records from checkpoints. The DNG image in this check took 13.40 s, which is not a representative estimate for every image.
 
-A complete hybrid research run subsequently started. The run was still in progress on 20 December 2026. Final end-to-end throughput, complete coverage and full comparison results are pending. The local bridge uses sequential image scheduling and is separate from the concurrent functional pilot. The public repository component does not contain the machine-specific bridge or its local data and experimental outputs.
+The completed local hybrid-build run contains 10,476 records. [Archive checks](../research/archive/README.md) reconciled these rows to the reference run and source archives. The full-run configuration omits the GPU dispatch setting. The hybrid build alone cannot establish GPU utilization. The separate public pilot uses its own scheduler and executable.
 
 ## Next engineering milestones
 

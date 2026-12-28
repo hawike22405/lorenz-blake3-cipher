@@ -38,4 +38,4 @@ OMP_NUM_THREADS=2 python scripts/benchmark_raster_cli.py --archives /path/to/Dat
 python scripts/summarize_raster_pilots.py
 ```
 
-The summary script regenerates the public table and plots from the two CSV files under docs/engineering/. To compare new observations, point its input directory to copies under new names matching the two stored filenames. No full-corpus baseline or GPU benchmark was executed in this audit.
+The summary script regenerates the public table and plots from the two CSV files under docs/engineering/. To compare new observations, point its input directory to copies under new names matching the two stored filenames. For separate repeated serial CPU and CUDA measurements see the [paired replay](../../research/archive/README.md#matched-serial-cpu-and-cuda-replays). Full-corpus AEAD measurements remain unavailable.

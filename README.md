@@ -1,6 +1,6 @@
 # Lorenz–BLAKE3 Image Cipher
 
-An experimental image-byte cipher built from a fixed-point Lorenz map and keyed BLAKE3, with a reproducible evaluation toolkit and a separate AES-256-GCM file tool.
+An experimental image-byte cipher built from a fixed-point Lorenz map and keyed BLAKE3, with a reproducible evaluation toolkit and separate AES-256-GCM and ChaCha20-Poly1305 file tools.
 
 > **Research prototype. Not for real data.**
 > There is no security proof, no third-party cryptanalysis, and the statistics reported here do not establish confidentiality or integrity. For practical protection use `scripts/aead_file.py` (AES-256-GCM) or an audited encryption product.
@@ -15,7 +15,7 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 - [Encrypt your own image](#encrypt-your-own-image)
 - [Evaluate the cipher](#evaluate-the-cipher)
 - [NIST SP 800-22 randomness tests](#nist-sp-800-22-randomness-tests)
-- [AES-256-GCM file tool](#aes-256-gcm-file-tool)
+- [Authenticated file tools](#authenticated-file-tools)
 - [Findings and limits](#findings-and-limits)
 - [Versions and compatibility](#versions-and-compatibility)
 - [Repository layout](#repository-layout)
@@ -36,9 +36,15 @@ Step-by-step install and usage flowcharts with copy-paste commands. Click your o
 
 The December 2026 update adds an isolated [CPU/CUDA functional benchmark](evaluation/hybrid/README.md) with resource-aware image concurrency, SQLite checkpoints and CSV exports. The existing CLI remains available.
 
-On the 22-image sample, the optimized concurrent CPU run took **7.793 s (5.92x)** versus 46.104 s for the reference. The CPU/CUDA run took **11.036 s (4.18x)**. All four backends matched their reference output digests on this sample. The original full CPU evaluation covered 10,476 images from six datasets; updated full-run results are pending.
+On the 22-image sample, the optimized concurrent CPU run took **7.793 s (5.92x)** versus 46.104 s for the reference. The CPU/CUDA run took **11.036 s (4.18x)**. All four backends matched their reference output digests on this sample. The original full CPU evaluation covered 10,476 images from six datasets; the archived full research run is audited separately below.
 
 See the [research progress and benchmark limitations](docs/hybrid-evaluation-progress.md) for the hardware configuration, dataset breakdown, reproducibility instructions and measured results.
+
+## Reproducing the corpus audit
+
+The study revisits decoded-image handling and reconstruction in the context of Podder and Deb’s [row/column and split/join chapter](https://doi.org/10.1007/978-981-97-0641-9_32). The [related Cluster Computing article](https://doi.org/10.1007/s10586-024-04584-3) is a separate publication.
+
+The frozen research database contains 10,476 image records from six archives, 11,110 channel records and 18,875,476,876 decoded bytes. Each archive member matched the recorded source digest. All historical rows recorded exact recovery. A fresh reference CLI replay checked 18 images across the six collections. The 266 DNG members are a selected BURSTbase subset and recovery refers to decoded 8-bit RGB. The [audit](research/RESEARCH_AUDIT.md), [reproduction instructions](research/REPRODUCIBILITY.md) and [statistical tables](research/STATISTICAL_ANALYSIS.md) give the evidence and denominators. Dataset access is through the [DDE download site](https://dde.binghamton.edu/download/) and [USC-SIPI](https://sipi.usc.edu/database/).
 
 ## Quick start
 
@@ -113,7 +119,6 @@ Channels are 1 (L), 2 (LA), 3 (RGB) or 4 (RGBA). Output files are never overwrit
 | Metrics for one image (entropy, correlation, chi-square, NPCR/UACI, recovery, timing) | `python scripts/image_metrics.py --binary code/target/release/lrz --raw input.raw --width W --height H --channels C --out-dir EXISTING_DIR --trials 20` |
 | Fixed-schedule ablation (the meaningful differential test) | `bash scripts/run.sh evaluate` |
 | CLI regression checks and timings | `mkdir -p review && python scripts/check_cli.py --binary code/target/release/lrz --output review/cli.json` |
-| Toy equivalent-key attack | `python attack/equivalent_key_attack.py --n 65536 --seed 42` |
 | Image statistics from PNGs | `python analysis/stats.py --single cipher.png --mode RGB` |
 
 Results are written to the git-ignored `review/` folder.
@@ -149,9 +154,9 @@ Results are written to the git-ignored `review/` folder.
 
 4. **Read the report** at `experiments/AlgorithmTesting/finalAnalysisReport.txt`. Each test should pass in roughly 98–100 % of streams, and the uniformity column should be at least 0.0001. With about 188 sub-tests, one or two marginal failures are expected by chance; re-run on fresh data before drawing conclusions. A pass shows the output looks random, not that the cipher is secure.
 
-## AES-256-GCM file tool
+## Authenticated file tools
 
-A separate, small wrapper around the `cryptography` library for protecting whole files:
+The separate file tool uses the Python `cryptography` library. AES-256-GCM is the default.
 
 ```bash
 python scripts/aead_file.py keygen  --key aes.key
@@ -161,13 +166,13 @@ python scripts/aead_file.py decrypt --key aes.key --input photo.aes --output rec
 
 It uses a fresh 96-bit random nonce and an authenticated header (`AESFILE1`, 36 bytes of overhead), preserves the complete file, caps files at 64 MiB and refuses to overwrite. It is not an audited storage product: no password KDF, replay tracking, streaming, crash recovery or key management. Run `python scripts/check_aead.py` to exercise it.
 
+For ChaCha20-Poly1305, use a separate key and add `--algorithm chacha20-poly1305` to encryption and decryption. Its format identifier is `CCPFILE1`. Both formats have 36 bytes of overhead. See the [matched CLI measurements](docs/engineering/performance.md) and [container layouts](docs/engineering/container.md).
+
 ## Findings and limits
 
-- **Correctness:** round trips are exact, wrong keys and tampered containers are rejected, and the frozen test vector passes the Linux/Windows/macOS debug and release [CI matrix](https://github.com/hawike22405/lorenz-blake3-cipher/actions/runs/44256257063). That validates the tested vector and configurations only.
-- **Ablation (100 matched trials):** the old feedback gave about 4.53 % NPCR. The corrected feedback gives about 99.81 %, and about 99.80 % with Lorenz removed. So the Lorenz map adds no measurable diffusion, and the avalanche comes from the feedback passes. Values above the random-pair expectation of 99.609 % are a structural property of the feedback, not evidence of improved confidentiality.
-- **Toy attack:** the three-query script breaks a *toy* fixed permutation-plus-XOR model with 65,536 byte positions. It is not an implementation of, or a demonstrated break of, the Podder–Deb paper.
-- **Not claimed:** NIST SP 800-22 results, CPA resistance, 256-bit security, a construction-level forgery bound, cross-platform interoperability beyond CI, a speed advantage over standard ciphers, or publication acceptance. A 256-bit key and a 32-byte tag do not establish any of these.
-- **Throughput:** about 5 MB/s end to end for a 3072×1728 RGB image on a Ryzen 5 7235HS, including process start and file I/O.
+The historical report describes 100 matched trials. Only rounded component averages were located. The [component evidence](research/COMPONENT_ANALYSIS.md) leaves the contribution of Lorenz unresolved. The [functional checks](docs/engineering/container.md) cover specific inputs and receiver decisions. For the practical scope of these results, see [SECURITY.md](SECURITY.md).
+
+For software citation, use [CITATION.cff](CITATION.cff) and include the exact commit hash. See [contribution guidance](CONTRIBUTING.md) for evidence requirements.
 
 ### Maximum image size
 
@@ -193,7 +198,7 @@ For a normal colour photo this is about 12K. Standard 8K UHD (7,680 × 4,320) an
 | Path | Contents |
 | --- | --- |
 | `code/` | Rust crate (`lrz` binary, cipher library, tests) |
-| `scripts/` | Installer, runner, image demo, metrics, CLI checks, AES-GCM tool, NIST helper |
+| `scripts/` | Installer, runner, image demo, metrics, CLI checks, authenticated file tools, NIST helper |
 | `docs/` | Project report, command reference and `flowcharts/` (install and usage flowcharts for Windows, Linux and macOS) |
 | `analysis/` | Entropy, correlation, NPCR/UACI helpers |
 | `attack/` | Toy equivalent-key attack |
