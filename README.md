@@ -5,6 +5,20 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 > **Research prototype. Not for real data.**
 > There is no security proof, no third-party cryptanalysis, and the statistics reported here do not establish confidentiality or integrity. For practical protection use `scripts/aead_file.py` (AES-256-GCM) or an audited encryption product.
 
+## Recorded demonstration
+
+[![A photograph turns into ciphertext. Key A recovers the picture, while key B leaves the output empty.](demo/output/lorenz_blake3_preview.gif)](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
+
+**[Watch the 85-second film](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)** · [Research walkthrough · 4:42](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_full_demo.mp4) · [Transcript](demo/narration.md) · [English captions](demo/subtitles/)
+
+The Rust CLI encrypts the 405,900 decoded bytes of a photograph. A tag covers the public image geometry and the encrypted payload. With the correct key, every recovered byte matched. A different key and a changed copy each returned exit 1 and produced no image.
+
+The research cut follows one pixel into the byte buffer, visualizes a public fixed-point Lorenz trajectory and separately reviews the historical 10,476-image evaluation.
+
+[<img src="demo/output/lorenz_blake3_thumbnail.png" width="420" alt="One image, two keys. Open the flagship film.">](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
+
+[Reproduce the film](demo/README.md) · [Measured statistics](demo/analytics/statistics.json) · [Recorded commands](demo/verification/execution_log.txt) · [Quality and limits](demo/QUALITY.md)
+
 ## Contents
 
 - [Recorded demonstration](#recorded-demonstration)
@@ -20,23 +34,6 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 - [Findings and limits](#findings-and-limits)
 - [Versions and compatibility](#versions-and-compatibility)
 - [Repository layout](#repository-layout)
-
-## Recorded demonstration
-
-[![Decoded Chelsea photograph, encrypted payload and exact recovery. Open the full video.](demo/output/lorenz_blake3_thumbnail.png)](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-b3f3ae8/lorenz_blake3_full_demo.mp4)
-
-[Full walkthrough · 4:57](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-b3f3ae8/lorenz_blake3_full_demo.mp4) · [Short video · 1:11](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-b3f3ae8/lorenz_blake3_github_demo.mp4) · [Transcript](demo/narration.md) · [Captions](demo/subtitles/)
-
-The Rust CLI encrypts a public RGB photograph into LRZIMG02 and checks the tag before recovery. In this recording all 405,900 decoded bytes matched. A different key and a modified copy each produced exit 1 with no output image. The video labels historical evaluation records separately.
-
-<details>
-<summary>Play the 16-second preview</summary>
-
-![The correct key recovers Chelsea. The wrong key and a modified copy are rejected with no output image.](demo/output/lorenz_blake3_preview.gif)
-
-</details>
-
-[Reproduce the recording](demo/README.md) · [Recorded analytics](demo/analytics/statistics.json) · [Terminal log](demo/verification/execution_log.txt) · [Quality and limits](demo/QUALITY.md)
 
 ## Project report and documentation
 - [Adamas University project report (PDF)](docs/Lorenz_BLAKE3_Project_Report_Adamas_Format.pdf)

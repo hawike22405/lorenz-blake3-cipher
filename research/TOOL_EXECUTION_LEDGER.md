@@ -23,3 +23,7 @@ The archive regression suite exercises missing and duplicate export fields, row 
 ## Recorded CPU demonstration
 
 The [demo reproduction guide](../demo/README.md) lists the build, capture, rendering and validation commands. Cargo and the Linux PTY captured the Rust CLI at b3f3ae85. NumPy and Pillow processed the CC0 sample. SQLite verified archived totals. A separate rustc build plotted the public-seed trajectory. Kokoro supplied local narration and FFmpeg encoded the two edits. [Media checks](../demo/verification/media-checks.txt) cover both streams. A temporary rerun identified a dependency on a generated timeline for still previews. The committed timing files now support preview rendering without speech synthesis. No fresh corpus experiment was run.
+
+## Technical film remaster
+
+The [remaster ledger](../demo/film/PRODUCTION.md) separates the Higgsfield lighting asset from the recorded PTY and image buffers. The historical snapshot was opened read-only for count and percentile checks. The remaster changes presentation only. The two new cuts and their caption checks are documented in the [quality report](../demo/QUALITY.md). The original recording release remains available.
