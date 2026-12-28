@@ -1,5 +1,7 @@
 # Lorenz–BLAKE3 Image Cipher
 
+[![A photograph turns into ciphertext. Key A recovers the picture, while key B leaves the output empty.](https://raw.githubusercontent.com/hawike22405/lorenz-blake3-cipher/9f7e5747f834ff6ca8348f5c92cbd1f3b3394cc3/demo/output/lorenz_blake3_preview.gif)](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
+
 An experimental image-byte cipher built from a fixed-point Lorenz map and keyed BLAKE3, with a reproducible evaluation toolkit and separate AES-256-GCM and ChaCha20-Poly1305 file tools.
 
 > **Research prototype. Not for real data.**
