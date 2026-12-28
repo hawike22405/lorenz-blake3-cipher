@@ -1,0 +1,22 @@
++ exec ./lrz --version
+lorenz-blake3-cipher 0.1.0
+[exit 0, 0.003088 s]
++ exec ./lrz encrypt -k key-A -i input.rgb -o photo.lrz --width 451 --height 300 --channels 3
+wrote 406013 bytes (81 header + 405900 payload + 32 tag)
+[exit 0, 0.039401 s]
++ exec ./lrz verify -k key-A -i photo.lrz
+VERIFIED: authentication tag OK
+[exit 0, 0.003257 s]
++ exec ./lrz decrypt -k key-A -i photo.lrz -o out.rgb
+wrote 405900 decrypted bytes
+[exit 0, 0.040083 s]
++ exec ./lrz decrypt -k key-B -i photo.lrz -o wrong.rgb
+error: decryption failed (authentication tag mismatch or corrupt container)
+[exit 1, 0.003116 s]
++ exec test '!' -e wrong.rgb
+[exit 0, 0.003402 s]
++ exec ./lrz decrypt -k key-A -i copy.lrz -o copy.rgb
+error: decryption failed (authentication tag mismatch or corrupt container)
+[exit 1, 0.002743 s]
++ exec test '!' -e copy.rgb
+[exit 0, 0.002172 s]

@@ -1,0 +1,8 @@
+/build/
+/output/*
+!/output/lorenz_blake3_preview.gif
+!/output/lorenz_blake3_thumbnail.png
+/captures/*.png
+/captures/*.lrz
+/analytics/*.png
+/verification/rust_tests.txt

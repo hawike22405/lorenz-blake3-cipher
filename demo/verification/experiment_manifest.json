@@ -1,0 +1,19 @@
+{
+  "revision": "b3f3ae854193d0f51bb936c6ab90a4b26f861d0f",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "binary_sha256": "014e074f0edb7d7a343c840e9f04191fbe1108559d4bb10cb5c23104113ee6a1",
+  "device": "CPU",
+  "platform": "7.4.0-3-cachyos",
+  "source": "chelsea.png",
+  "source_bytes": 240512,
+  "source_sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+  "width": 451,
+  "height": 300,
+  "mode": "RGB",
+  "channels": 3,
+  "raster_bytes": 405900,
+  "container_bytes": 406013,
+  "overhead": 113,
+  "format": "LRZIMG02",
+  "container_sha256": "afe7ff440f6dffb973819cdfa8cd378f6b2c274d136d92925a458f33c4a50879"
+}
