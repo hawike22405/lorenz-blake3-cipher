@@ -11,7 +11,7 @@
 | New optimized worker pilot | Archived 22-member selection and deterministic fixture | 22/22 matched. Six-image first stage overlaps the 22 |
 | New CPU pilot repeats | Same worker and 22 members, three serial runs | See archive/new-pilot-repeats.csv for wall time and peak RSS under desktop load |
 | New paired CPU and CUDA pilot | 4 alternating blocks, 22 identical fixtures per backend | 176/176 digest checks. CPU mean 16.060 s, CUDA mean 18.479 s. See archive/paired.csv and the resume notes |
-| Historical backend pilot | 22 members, five nonempty completed sessions | See archive/historical-pilots.csv. An empty resume was excluded |
+| Historical backend pilot | Five named runs, 22 manifest members each | See archive/historical-pilots.csv. Each run had one productive session. An empty resume was excluded |
 | New matched AEAD pilot | Rust raster CLI and maintained library wrappers on identical decoded bytes | See docs/engineering for trial-level file-interface measurements |
 
 The two new functional pilots use distinct selection rules. Adding their counts would overstate coverage. The historical construction remains unchanged. The paper's historical encryption figures apply to the hashed evaluator and binary.

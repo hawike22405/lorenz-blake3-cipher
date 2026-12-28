@@ -15,3 +15,7 @@
 | Springer, Crossref, DDE and USC-SIPI | Publication DOI metadata and dataset descriptions | Chapter and article distinguished, public descriptions checked, image rights require separate confirmation |
 
 The historical full ciphertext evaluation did not run again. Per-member restricted inputs and experiment seeds remain outside Git. Reproduction commands appear in REPRODUCIBILITY.md.
+
+## PR 14 review follow-up
+
+The archive regression suite exercises missing and duplicate export fields, row multiplicity, dataset coverage, pending WALs and resumed sessions. Run `python -m unittest discover -s research/archive -v` from the checkout. The historical comparison uses five explicitly named runs and validates their 22-member manifest and cumulative session history. Rechecking the archives and both databases reproduced the published coverage and timing tables.

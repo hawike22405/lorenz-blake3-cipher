@@ -18,7 +18,7 @@ py='Dataset Evaluation Hybrid/.venv/bin/python'
 "$py" "$REPO/research/verification/raster_pilot.py" . --stage expanded > "$OUT/expanded.csv"
 ```
 
-The standard-library archive check requires Python 3.11+. Descriptive summaries require NumPy, pandas and Matplotlib. Source decoding uses the existing recorded RawPy/LibRaw/Pillow environment. The archived CLI path is deliberately explicit. A rebuilt CLI represents a separate experiment. See [archive replay](archive/README.md) for the optimized worker pilot.
+The standard-library archive check requires Python 3.11+. From the repository root, run `python -m unittest discover -s research/archive -v` to exercise malformed exports, duplicate keys, incomplete summaries, pending WALs and split pilot sessions. Descriptive summaries require NumPy, pandas and Matplotlib. Source decoding uses the existing recorded RawPy/LibRaw/Pillow environment. The archived CLI path is deliberately explicit. A rebuilt CLI represents a separate experiment. See [archive replay](archive/README.md) for the optimized worker pilot.
 
 For the maintained repository, build with the locked Cargo dependency graph and use the current interpreter for the baseline checks.
 

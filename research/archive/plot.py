@@ -1,8 +1,9 @@
 """Make vector timing plots from the validated historical table and repeated CPU pilot."""
 import argparse
 import csv
-import sqlite3
 from pathlib import Path
+
+from audit import open_snapshot
 
 import matplotlib
 matplotlib.use("Agg")
@@ -16,7 +17,7 @@ def main():
     parser.add_argument("output",type=Path)
     args=parser.parse_args()
     base=args.project.resolve()/"Dataset Evaluation Hybrid/results/research-hybrid-full/experiments.db"
-    db=sqlite3.connect(base.as_uri()+"?mode=ro&immutable=1",uri=True)
+    db = open_snapshot(base)
     plt.rcParams.update({"font.size":8,"pdf.fonttype":42,"svg.fonttype":"none"})
     names=[r[0] for r in db.execute("select distinct dataset from images order by dataset")]
     colors=plt.colormaps["tab10"].colors

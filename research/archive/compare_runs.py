@@ -2,18 +2,60 @@
 import argparse
 import csv
 import json
-import sqlite3
+import math
+from contextlib import closing
 import statistics
 from pathlib import Path
 
-from audit import CHECKS, check, csv_rows, digest, write_csv
+from audit import CHECKS, check, csv_rows, digest, open_snapshot, write_csv
+
+
+PILOT_RUNS = ("baseline-pilot", "cpu-serial", "cpu-pilot", "hybrid-local",
+              "hybrid-hybrid-20261220-162952")
 
 
 def records(path):
-    db = sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)
-    db.row_factory=sqlite3.Row
-    check(db.execute("pragma integrity_check").fetchone()[0]=="ok","database integrity error")
-    return {r["image_id"]:dict(r) for r in db.execute("select * from images")}
+    with closing(open_snapshot(path)) as db:
+        check(db.execute("pragma integrity_check").fetchone()[0] == "ok", "database integrity error")
+        rows = list(db.execute("select * from images"))
+    by_id = {row["image_id"]: dict(row) for row in rows}
+    check(len(by_id) == len(rows), f"duplicate image IDs in {path}")
+    return by_id
+
+
+def pilot_summary(results):
+    manifest = results.parent / "manifests/pilot.jsonl"
+    jobs = [json.loads(line) for line in manifest.read_text().splitlines()]
+    expected = {(job["member"], "0"): job["digest"] for job in jobs}
+    check(len(jobs) == len(expected) == 22, "expected 22 distinct pilot members")
+    manifest_hash = digest(manifest)
+    pilots = []
+    for name in PILOT_RUNS:
+        path = results / name
+        config = json.loads((path / "config.json").read_text())
+        check(config["hashes"]["manifests/pilot.jsonl"] == manifest_hash, f"{name}: manifest mismatch")
+        rows = list(csv_rows(path / "results.csv"))
+        actual = {(row["member"], row["rep"]): row["digest"] for row in rows}
+        check(len(rows) == len(actual) == 22 and actual == expected, f"{name}: unmatched pilot rows")
+        check(all(row["status"] == "ok" for row in rows), f"{name}: failed pilot row")
+
+        completed = 0
+        durations = []
+        for line in (path / "sessions.jsonl").read_text().splitlines():
+            session = json.loads(line)
+            new = session["new"]
+            check(type(new) is int and new >= 0 and session["failures"] == 0,
+                  f"{name}: invalid session or failures")
+            completed += new
+            check(session["completed"] == completed <= len(rows), f"{name}: inconsistent session counts")
+            if new:
+                elapsed = session["elapsed_s"]
+                check(math.isfinite(elapsed) and elapsed > 0, f"{name}: invalid session duration")
+                durations.append(elapsed)
+        check(completed == len(rows), f"{name}: incomplete session history")
+        pilots.append(dict(run=name, new_images=completed, elapsed_s=math.fsum(durations)))
+    check(len(pilots) == 5, "expected five named pilot runs")
+    return pilots
 
 
 def main():
@@ -43,21 +85,8 @@ def main():
                               encrypt_s=enc,decrypt_s=dec,total_image_seconds=sum(totals),
                               median_image_seconds=statistics.median(totals),
                               encrypt_MB_s=size/1e6/enc,decrypt_MB_s=size/1e6/dec))
+    pilot = pilot_summary(hybrid)
     write_csv(args.output/"matched-runs.csv",table)
-    pilot=[]
-    population=None
-    for name in ("baseline-pilot","cpu-serial","cpu-pilot","hybrid-local","hybrid-hybrid-20261220-162952"):
-        p=hybrid/name
-        rows=list(csv_rows(p/"results.csv"))
-        identities=sorted((r["member"],r["rep"],r["digest"]) for r in rows)
-        if population is None:
-            population=identities
-        check(identities==population,"unmatched pilot")
-        for line in (p/"sessions.jsonl").read_text().splitlines():
-            s=json.loads(line)
-            if s["new"]==len(rows):
-                check(s["completed"]==len(rows) and s["failures"]==0,"incomplete run")
-                pilot.append(dict(run=name,new_images=s["new"],elapsed_s=s["elapsed_s"]))
     write_csv(args.output/"historical-pilots.csv",pilot)
     print("Historical matched image pairs:",len(a),"Reference DB:",digest(ref/"experiments.db"))
 

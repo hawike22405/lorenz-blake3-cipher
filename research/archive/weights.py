@@ -1,10 +1,9 @@
 """Compute aggregation schemes for operational metrics in the historical hybrid DB."""
 import argparse
-import sqlite3
 import statistics
 from collections import defaultdict
 from pathlib import Path
-from audit import TIMES, write_csv
+from audit import TIMES, open_snapshot, write_csv
 
 
 def main():
@@ -13,8 +12,7 @@ def main():
     parser.add_argument("output",type=Path)
     args=parser.parse_args()
     path=args.project.resolve()/"Dataset Evaluation Hybrid/results/research-hybrid-full/experiments.db"
-    db=sqlite3.connect(path.as_uri()+"?mode=ro&immutable=1",uri=True)
-    db.row_factory=sqlite3.Row
+    db = open_snapshot(path)
     rows=list(db.execute("select * from images order by dataset,member"))
     groups=defaultdict(list)
     for row in rows:

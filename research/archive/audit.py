@@ -34,21 +34,55 @@ def write_csv(path, rows):
         w.writerows(rows)
 
 
-def csv_rows(path):
+def open_snapshot(path):
+    """Read a frozen database only when no uncheckpointed WAL is present."""
+    wal = path.with_name(path.name + "-wal")
+    check(not wal.exists() or wal.stat().st_size == 0, f"pending WAL for {path}")
+    db = sqlite3.connect(path.as_uri() + "?mode=ro&immutable=1", uri=True)
+    db.row_factory = sqlite3.Row
+    return db
+
+
+def csv_rows(path, fields=None):
     with path.open(newline="") as f:
-        yield from csv.DictReader(f)
+        reader = csv.DictReader(f)
+        header = reader.fieldnames
+        check(header and len(header) == len(set(header)), f"invalid header in {path.name}")
+        if fields is not None:
+            check(set(header) == set(fields), f"unexpected columns in {path.name}")
+        for row in reader:
+            check(None not in row and None not in row.values(), f"malformed row in {path.name}")
+            yield row
 
 
-def compare_csv(path, rows, keys):
+def compare_csv(path, rows, keys, fields=None):
     """Check row multiplicity and serialize SQLite/JSON values as the exporter does."""
+    check(rows or fields is not None, f"missing export schema for {path.name}")
     by_key = {tuple(row[k] for k in keys): row for row in rows}
-    for entry in csv_rows(path):
+    check(len(by_key) == len(rows), f"duplicate source keys for {path.name}")
+    if fields is None:
+        fields = rows[0].keys()
+    for entry in csv_rows(path, fields):
         key = tuple(entry[k] for k in keys)
+        check(key in by_key, f"unexpected or duplicate key in {path.name}: {key}")
         row = by_key.pop(key)
         for field, value in entry.items():
             expected = row[field]
             check(value == ("" if expected is None else str(expected)), f"{path.name}: {key} {field}")
     check(not by_key, f"missing rows in {path.name}")
+
+
+def check_summary(path, selection, groups):
+    summaries_by_dataset = list(csv_rows(path))
+    names = [entry["dataset"] for entry in summaries_by_dataset]
+    check(len(names) == len(set(names)) and set(names) == set(selection),
+          "missing, duplicate or unexpected dataset in dataset_summary.csv")
+    for entry in summaries_by_dataset:
+        group = groups[(entry["dataset"], "all")]
+        check(all(int(entry[k]) == len(group) for k in ("target_images","attempted","successful")), "summary count")
+        check(entry["remaining"] == entry["failed"] == "0", "summary status")
+        for k in ("encrypt_s","decrypt_s","encrypt_MB_s","decrypt_MB_s","total_s","mse"):
+            check(math.isclose(statistics.mean(r[k] for r in group),float(entry[k+"_mean"])), "summary mean")
 
 
 def distribution(name, mode, metric, values):
@@ -68,18 +102,19 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     inputs = root / "Dataset Evaluation Hybrid/results/research-hybrid-full"
     dbpath = inputs / "experiments.db"
-    wal = Path(str(dbpath) + "-wal")
-    check(not wal.exists() or wal.stat().st_size == 0, "freeze database with pending WAL first")
-    db = sqlite3.connect(dbpath.as_uri() + "?mode=ro&immutable=1", uri=True)
-    db.row_factory = sqlite3.Row
+    db = open_snapshot(dbpath)
     check(db.execute("pragma integrity_check").fetchone()[0] == "ok", "SQLite integrity failure")
     check(not list(db.execute("pragma foreign_key_check")), "dangling foreign key")
     config = json.loads((inputs / "experiment_config.json").read_text())
     check(json.loads(db.execute("select value from metadata where key='configuration'").fetchone()[0]) == config,
           "config differs between database and export")
     rows = [dict(r) for r in db.execute("select * from images order by dataset,member")]
-    compare_csv(inputs / "individual_results.csv", rows, ["image_id"])
-    compare_csv(inputs / "failed_images.csv", [r for r in rows if r["status"] != "ok"], ["image_id"])
+    check(rows, "empty image table")
+    # The worker details are stored only in SQLite, outside both image exports.
+    image_fields = set(rows[0]) - {"details_json"}
+    compare_csv(inputs / "individual_results.csv", rows, ["image_id"], image_fields)
+    compare_csv(inputs / "failed_images.csv", [r for r in rows if r["status"] != "ok"],
+                ["image_id"], image_fields)
     by_id = {r["image_id"]: r for r in rows}
     channels = []
     channel_names = defaultdict(set)
@@ -89,6 +124,7 @@ def main():
         check(r["channel"] == metrics["channel"], "inconsistent channel label")
         channel_names[r["image_id"]].add(r["channel"])
         channels.append(dict(image_id=r["image_id"], dataset=image["dataset"], member=image["member"], **metrics))
+    check(channels, "empty channel table")
     compare_csv(inputs / "per_channel_results.csv", channels, ["image_id", "channel"])
     archives, manifest = [], []
     for dataset, item in config["dataset_manifest"].items():
@@ -147,12 +183,7 @@ def main():
         summaries.append(summary)
         if len(group)>1:
             timing.extend(distribution(dataset, mode, k, [r[k] for r in group]) for k in TIMES)
-    for entry in csv_rows(inputs / "dataset_summary.csv"):
-        group = groups[(entry["dataset"], "all")]
-        check(all(int(entry[k]) == len(group) for k in ("target_images","attempted","successful")), "summary count")
-        check(entry["remaining"] == entry["failed"] == "0", "summary status")
-        for k in ("encrypt_s","decrypt_s","encrypt_MB_s","decrypt_MB_s","total_s","mse"):
-            check(math.isclose(statistics.mean(r[k] for r in group),float(entry[k+"_mean"])), "summary mean")
+    check_summary(inputs / "dataset_summary.csv", config["selection"], groups)
     write_csv(out/"coverage.csv",summaries)
     write_csv(out/"timing.csv",timing)
     files = [dbpath, *sorted(inputs.glob("*.csv")), inputs/"experiment_config.json", inputs/"evaluation.log",
