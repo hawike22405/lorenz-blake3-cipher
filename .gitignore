@@ -53,3 +53,12 @@ paper/*.toc
 
 # Generated test/evaluation output (CLI checks, ablation logs, image tests with throwaway keys)
 review/
+
+# Local corpus evidence contains source data or experiment parameters
+Datasets/
+*.db
+*.db-wal
+*.db-shm
+individual_results.csv
+per_channel_results.csv
+manifest.csv.gz

@@ -41,7 +41,7 @@ Include:
 
 - Update `ARCHITECTURE.md` for design changes
 - Update `README.md` for usage changes
-- Include reproducible evidence for changes to research claims
+- Include the measured revision, input selection, tool versions, timing boundary and denominators for research claims. Keep seeds, private files, raw datasets and archive member manifests out of Git. See [reproduction instructions](research/REPRODUCIBILITY.md).
 
 ## Code Style
 
@@ -52,7 +52,7 @@ Include:
 
 ## Security Disclosure
 
-This is a research cipher. If you find a cryptanalytic result, please open an issue to discuss it responsibly.
+Follow [the reporting policy](SECURITY.md) for private implementation reports.
 
 ## License
 

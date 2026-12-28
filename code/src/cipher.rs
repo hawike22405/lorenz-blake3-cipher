@@ -40,6 +40,7 @@ const MAGIC: &[u8; 8] = b"LRZIMG02";
 pub const HEADER_SIZE: usize = 81;
 /// Authentication tag size in bytes (BLAKE3 output).
 const TAG_SIZE: usize = 32;
+pub const CONTAINER_OVERHEAD: usize = HEADER_SIZE + TAG_SIZE;
 // Fixed Lorenz parameters (public, constant). These are NOT secret.
 const LORENZ_SIGMA: i64 = 10;
 const LORENZ_RHO: i64 = 28;
@@ -63,8 +64,8 @@ fn lorenz_stream(seed: u64, steps: usize) -> Vec<u8> {
     let mut out = Vec::with_capacity(steps * 8);
     for i in 0..steps + 1000 {
         let dx = LORENZ_SIGMA as i128 * (y - x);
-        let dy = (x * (LORENZ_RHO as i128 * q - z) >> 32) - y;
-        let dz = (x * y >> 32) - (LORENZ_BETA_NUM as i128 * z / LORENZ_BETA_DEN as i128);
+        let dy = ((x * (LORENZ_RHO as i128 * q - z)) >> 32) - y;
+        let dz = ((x * y) >> 32) - (LORENZ_BETA_NUM as i128 * z / LORENZ_BETA_DEN as i128);
         x += (42949673i128 * dx) >> 32;
         y += (42949673i128 * dy) >> 32;
         z += (42949673i128 * dz) >> 32;
@@ -673,7 +674,7 @@ mod review_tests {
 
         let p: Vec<u8> = (0..12288).map(|i| (i % 251) as u8).collect();
         println!("REVIEW_JSON_BEGIN");
-        print!("[\n");
+        println!("[");
         for mode in 0..5 {
             // Modes: full; Lorenz replaced by zero trajectory; no diffusion; no permutation.
             for trial in 0..100 {

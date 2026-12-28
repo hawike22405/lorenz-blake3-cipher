@@ -32,7 +32,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       # Generic release build: no target-cpu=native, no fast-math/FMA,
-      # so the float64 Lorenz trajectory matches the known-answer vectors.
+      # to retain portable build settings for the fixed-point implementation.
       - name: Test (includes known-answer vectors)
         run: cargo test --manifest-path code/Cargo.toml --locked --release
 

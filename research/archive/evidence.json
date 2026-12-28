@@ -1,0 +1,11 @@
+{
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/experiments.db": "e58eca28e86f8dfa787f82f5c90aad3a0717a55d6abcdb6b0a6acb4b25581840",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/dataset_summary.csv": "ca8bd54de26b880585850b080948a0d815c0f90dd235d4f9c0eb28be5755c71d",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/failed_images.csv": "f62027ae026325c01180ccb247de2b3b340266f2febb9253e0476cba41b90fce",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/individual_results.csv": "c853fbfd63647b8dbbe80b8bfc283a8327f70a675f03c5e7cc5ab5e67348b04c",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/per_channel_results.csv": "cf5f92497920d3f94c9e3f05ba0b21f0efe0d969b1e99386ecc4a59d4845749b",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/experiment_config.json": "94b501e168bc0abcd39754539504118a682e68764a5aca396513185cb3ae81a7",
+  "Dataset Evaluation Hybrid/results/research-hybrid-full/evaluation.log": "62c3ed75ab73b733eed5624600ff8098d3de969adca90f329ceb3f6546541782",
+  "Dataset Evaluation Hybrid/code/target/release/full-research": "559294dc9f94394f7f31de4e7aea71344ea8ebdb8616dfaec9ff29c3ac867c30",
+  "Dataset Evaluation/scripts/batch_evaluate.py": "252036bed10f11a631a2f661001fde2afa712c2ae502db2a559c717066ff5e66"
+}

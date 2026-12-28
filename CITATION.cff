@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the exact Git revision used for your experiment."
+title: "Lorenz–BLAKE3 Image Cipher"
+type: software
+authors:
+  - name: "Lorenz–BLAKE3 Image Cipher contributors"
+repository-code: "https://github.com/hawike22405/lorenz-blake3-cipher"
+license: MIT

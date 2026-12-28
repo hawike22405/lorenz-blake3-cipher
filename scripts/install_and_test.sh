@@ -12,7 +12,7 @@
 #   3. Builds the `lrz` binary (release, --locked)
 #   4. Runs the Rust test suite (debug + release)
 #   5. Creates a Python venv and installs requirements.txt
-#   6. Runs the demo round trip, CLI checks, AES-GCM checks and the toy attack script
+#   6. Runs the demo round trip, CLI checks, authenticated file-wrapper checks
 set -uo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/hawike22405/lorenz-blake3-cipher.git}"
@@ -164,8 +164,7 @@ echo "Installed: $(python -m pip list 2>/dev/null | grep -Ei '^(numpy|pillow|cry
 run_check "Demo: encrypt -> verify -> decrypt -> compare" bash scripts/run.sh demo
 run_check "CLI checks (nonce uniqueness, round trip, tamper/geometry rejection)" \
   python scripts/check_cli.py --binary "$BIN" --output review/revised_cli.json
-run_check "AES-256-GCM wrapper checks" python scripts/check_aead.py
-run_check "Toy equivalent-key attack script" python attack/equivalent_key_attack.py --n 65536 --seed 42
+run_check "AES-256-GCM and ChaCha20-Poly1305 wrapper checks" python scripts/check_aead.py
 
 # --- 7. Test with your own image ----------------------------------------------
 # lrz works on RAW interleaved bytes, so this converts PNG/JPEG/etc. with Pillow,

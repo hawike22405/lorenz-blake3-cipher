@@ -75,20 +75,23 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             channels,
         } => {
             let master_key = load_key(&key)?;
-            let plaintext = read_input(&input)?;
+            let expected = cipher::payload_len(width, height, channels)
+                .ok_or("unsupported raster dimensions or channel count")?;
+            let plaintext = read_input(&input, expected)?;
             let mut rng = OsRng;
             let container = encrypt(&master_key, &plaintext, width, height, channels, &mut rng)?;
-            write_new(&output, &container.serialize())?;
+            let serialized = container.serialize();
+            write_new(&output, &serialized)?;
             println!(
                 "wrote {} bytes ({} header + {} payload + 32 tag)",
-                container.serialize().len(),
+                serialized.len(),
                 cipher::HEADER_SIZE,
                 container.payload.len()
             );
         }
         Commands::Decrypt { key, input, output } => {
             let master_key = load_key(&key)?;
-            let buf = read_input(&input)?;
+            let buf = read_input(&input, cipher::MAX_PAYLOAD + cipher::CONTAINER_OVERHEAD)?;
             let container = cipher::CiphertextContainer::deserialize(&buf)
                 .ok_or("failed to parse container")?;
             let plaintext = decrypt(&master_key, &container)
@@ -98,7 +101,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::Verify { key, input } => {
             let master_key = load_key(&key)?;
-            let buf = read_input(&input)?;
+            let buf = read_input(&input, cipher::MAX_PAYLOAD + cipher::CONTAINER_OVERHEAD)?;
             let container = cipher::CiphertextContainer::deserialize(&buf)
                 .ok_or("failed to parse container")?;
             let keys = cipher::derive_keys(&master_key, &container.header.nonce);
@@ -119,14 +122,14 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-fn read_input(path: &PathBuf) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+fn read_input(path: &PathBuf, limit: usize) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
     use std::io::Read;
     let mut buf = Vec::new();
     fs::File::open(path)?
-        .take((cipher::MAX_PAYLOAD + 114) as u64)
+        .take(limit as u64 + 1)
         .read_to_end(&mut buf)?;
-    if buf.len() > cipher::MAX_PAYLOAD + 113 {
-        return Err("input exceeds 256 MiB policy".into());
+    if buf.len() > limit {
+        return Err(format!("input exceeds {limit} bytes").into());
     }
     Ok(buf)
 }
