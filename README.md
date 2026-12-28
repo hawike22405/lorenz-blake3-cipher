@@ -211,4 +211,6 @@ Rust 1.100.0 on Linux x86-64 was used for the reviewed build. Do not regenerate 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Add confirmed author metadata and dataset permissions before submitting a manuscript.
+[MIT License](LICENSE) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Contributing](CONTRIBUTING.md)
+
+Add confirmed author metadata and dataset permissions before submitting a manuscript.

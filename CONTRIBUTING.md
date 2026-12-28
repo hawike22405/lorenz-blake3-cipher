@@ -1,6 +1,6 @@
 # Contributing to Lorenz–BLAKE3 Image Cipher
 
-Thank you for considering contributions to this research prototype!
+Please follow the [Code of Conduct](CODE_OF_CONDUCT.md) in all project discussions and contributions.
 
 ## ⚠️ Important Notice
 
