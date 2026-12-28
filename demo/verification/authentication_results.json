@@ -1,0 +1,18 @@
+{
+  "accepted": {
+    "exit": 0,
+    "container_sha256": "afe7ff440f6dffb973819cdfa8cd378f6b2c274d136d92925a458f33c4a50879"
+  },
+  "wrong": {
+    "exit": 1,
+    "output_created": false,
+    "prior_recovery_intact": true,
+    "container_sha256": "afe7ff440f6dffb973819cdfa8cd378f6b2c274d136d92925a458f33c4a50879"
+  },
+  "modified": {
+    "exit": 1,
+    "output_created": false,
+    "prior_recovery_intact": true,
+    "container_sha256": "a01c5597e42ec8cce7c111b70d4c3afb96e19d520682cf6398dcbf846b304748"
+  }
+}

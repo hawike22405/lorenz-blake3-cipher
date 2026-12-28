@@ -1,0 +1,69 @@
+1
+00:00:00,100 --> 00:00:04,140
+Can we recover every byte of this photograph,
+and what happens with the wrong key?
+
+2
+00:00:04,300 --> 00:00:08,540
+Our test photograph is Chelsea, a public
+domain image from scikit-image.
+
+3
+00:00:08,700 --> 00:00:13,240
+Read left to right, one pixel at a time.
+Each color sample takes one byte.
+
+4
+00:00:13,400 --> 00:00:17,640
+Here is the recorded encryption command. Key
+A is a temporary file name.
+
+5
+00:00:17,800 --> 00:00:22,440
+We reshape only the encrypted payload into a
+color grid to see its byte values.
+
+6
+00:00:22,600 --> 00:00:28,040
+The photograph favors certain byte values. The payload
+histogram is much flatter on the same scale.
+
+7
+00:00:28,200 --> 00:00:33,240
+Entropy approaches eight bits per byte here.
+Neighboring samples show little linear correlation.
+
+8
+00:00:33,400 --> 00:00:38,340
+The header leaves the dimensions visible. A keyed tag
+covers the header and the payload together.
+
+9
+00:00:38,500 --> 00:00:44,540
+With key A, authentication succeeds. The program
+reverses the transformations and writes the raster.
+
+10
+00:00:44,700 --> 00:00:50,040
+All four hundred and five thousand nine hundred bytes
+match. We also checked both raster digests.
+
+11
+00:00:50,200 --> 00:00:54,840
+Now we keep the very same container and
+switch to key B. Authentication fails.
+
+12
+00:00:55,000 --> 00:01:00,340
+The failed command created no output file. The
+earlier successful recovery stayed intact.
+
+13
+00:01:00,500 --> 00:01:06,340
+In a separate local test we change one payload byte
+in a copy. The original key now fails too.
+
+14
+00:01:06,500 --> 00:01:10,940
+These results document behavior on tested
+inputs. They do not prove security.

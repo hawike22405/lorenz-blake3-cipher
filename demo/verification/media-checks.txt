@@ -1,0 +1,3 @@
+Public log, size, digest, histogram, entropy and status checks passed.
+github 71.000000 2130 frames decoded, captions match
+full 297.000000 17820 frames decoded, captions match

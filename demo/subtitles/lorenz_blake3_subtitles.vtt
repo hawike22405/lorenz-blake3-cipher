@@ -1,0 +1,256 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.440
+Can we recover every byte of this photograph,
+and what happens with the wrong key?
+
+2
+00:00:04.600 --> 00:00:10.640
+The Lorenz–BLAKE3 project grew out of Podder and
+Deb’s work on rearranging image rows and columns.
+
+3
+00:00:10.800 --> 00:00:16.740
+Here we follow the decoded bytes through a Rust
+program that also authenticates the image geometry.
+
+4
+00:00:16.900 --> 00:00:22.340
+This is an edited replay of a recorded terminal
+session. The revision appears at the top.
+
+5
+00:00:22.500 --> 00:00:28.340
+The Rust command runs on the processor. The laptop’s
+graphics card plays no part in encryption.
+
+6
+00:00:28.500 --> 00:00:33.140
+Our test photograph is Chelsea, a public
+domain image from scikit-image.
+
+7
+00:00:33.300 --> 00:00:39.040
+The file on disk is a compressed PNG. Its
+digest identifies that specific file.
+
+8
+00:00:39.200 --> 00:00:45.140
+Decoding gives us red, green and blue samples for each
+pixel. Here are the three channels separately.
+
+9
+00:00:45.300 --> 00:00:50.140
+Read left to right, one pixel at a time.
+Each color sample takes one byte.
+
+10
+00:00:50.300 --> 00:00:55.440
+Multiplying width by height by three gives the
+size of the buffer that Rust receives.
+
+11
+00:00:55.600 --> 00:01:00.740
+The curved trace comes from a separate run of the
+project's Lorenz function with a public seed.
+
+12
+00:01:00.900 --> 00:01:06.940
+We discard the first thousand steps and plot the next
+four thousand and ninety-six in the X Z plane.
+
+13
+00:01:07.100 --> 00:01:14.340
+Fixed point arithmetic makes the steps repeatable. A
+complicated trajectory alone cannot supply secret randomness.
+
+14
+00:01:14.500 --> 00:01:20.440
+During encryption the program derives a private
+starting value. No state from that run appears here.
+
+15
+00:01:20.600 --> 00:01:27.040
+Keyed BLAKE3 takes the trajectory bytes, a domain label
+and an initialization vector to generate a mask.
+
+16
+00:01:27.200 --> 00:01:31.840
+Here is the recorded encryption command. Key
+A is a temporary file name.
+
+17
+00:01:32.000 --> 00:01:37.640
+The shell trace shows the dimensions we supplied. The
+program reports the number of bytes it wrote.
+
+18
+00:01:37.800 --> 00:01:43.840
+This diagram explains the source code. The command
+only reports completion of the whole operation.
+
+19
+00:01:44.000 --> 00:01:49.640
+First the program masks and substitutes byte
+values. Then it rearranges their positions.
+
+20
+00:01:49.800 --> 00:01:54.840
+Feedback runs in both directions before a
+final mixing step and authentication.
+
+21
+00:01:55.000 --> 00:01:59.940
+We reshape only the encrypted payload into a
+color grid to see its byte values.
+
+22
+00:02:00.100 --> 00:02:04.940
+The preview leaves out the header and the tag.
+Decryption needs the entire container.
+
+23
+00:02:05.100 --> 00:02:10.940
+The photograph favors certain byte values. The payload
+histogram is much flatter on the same scale.
+
+24
+00:02:11.100 --> 00:02:16.840
+Each bar counts one of the two hundred and fifty-six
+possible values across all three channels.
+
+25
+00:02:17.000 --> 00:02:22.340
+Entropy approaches eight bits per byte here.
+Neighboring samples show little linear correlation.
+
+26
+00:02:22.500 --> 00:02:28.240
+We also average the absolute correlations, so
+opposite signs cannot cancel each other out.
+
+27
+00:02:28.400 --> 00:02:33.940
+The timing includes launching the command and reading
+and writing files. Decoding happened earlier.
+
+28
+00:02:34.100 --> 00:02:39.940
+The memory figure is the child process peak, including
+startup. These measurements describe one run.
+
+29
+00:02:40.100 --> 00:02:45.440
+The header leaves the dimensions visible. A keyed tag
+covers the header and the payload together.
+
+30
+00:02:45.600 --> 00:02:50.340
+The header and tag add a hundred and thirteen
+bytes, regardless of the raster size.
+
+31
+00:02:50.500 --> 00:02:56.840
+With key A, authentication succeeds. The program
+reverses the transformations and writes the raster.
+
+32
+00:02:57.000 --> 00:03:03.140
+The separate verification command checks the tag.
+Decryption checks it again before releasing any bytes.
+
+33
+00:03:03.300 --> 00:03:08.940
+All four hundred and five thousand nine hundred bytes
+match. We also checked both raster digests.
+
+34
+00:03:09.100 --> 00:03:14.740
+Zero mean squared error gives infinite peak signal
+to noise ratio under the usual convention.
+
+35
+00:03:14.900 --> 00:03:21.240
+This comparison covers the decoded pixels. It says
+nothing about reproducing the original compressed file.
+
+36
+00:03:21.400 --> 00:03:26.340
+Now we keep the very same container and
+switch to key B. Authentication fails.
+
+37
+00:03:26.500 --> 00:03:32.040
+The error mentions a tag mismatch or a corrupt
+container. The process exits with status one.
+
+38
+00:03:32.200 --> 00:03:37.840
+The failed command created no output file. The
+earlier successful recovery stayed intact.
+
+39
+00:03:38.000 --> 00:03:42.940
+That distinction matters. A rejected request
+produces no picture to display.
+
+40
+00:03:43.100 --> 00:03:49.240
+In a separate local test we change one payload byte
+in a copy. The original key now fails too.
+
+41
+00:03:49.400 --> 00:03:54.140
+The file check confirms that this second
+rejection also released no image.
+
+42
+00:03:54.300 --> 00:03:59.740
+Now we switch to historical records for six
+collections. This is a separate evaluation.
+
+43
+00:03:59.900 --> 00:04:06.140
+Most images came from BOSSbase. The selected raw
+photographs account for most of the decoded bytes.
+
+44
+00:04:06.300 --> 00:04:14.040
+All ten thousand four hundred and seventy-six records report
+exact raster recovery and three successful rejection checks.
+
+45
+00:04:14.200 --> 00:04:21.240
+For camera files the recovery target was the decoded color
+image. The original sensor data was outside that test.
+
+46
+00:04:21.400 --> 00:04:27.940
+These collection means give each image equal weight within
+its group. The overall mean heavily reflects BOSSbase.
+
+47
+00:04:28.100 --> 00:04:33.040
+The paired measures describe how often bytes
+changed and the average size of the change.
+
+48
+00:04:33.200 --> 00:04:40.240
+The bars show the middle ninety percent of archived observations.
+A fresh randomness comparison changes the experiment.
+
+49
+00:04:40.400 --> 00:04:45.140
+These results document behavior on tested
+inputs. They do not prove security.
+
+50
+00:04:45.300 --> 00:04:50.140
+The independent contribution of the Lorenz
+component remains an open question.
+
+51
+00:04:50.300 --> 00:04:56.940
+The repository includes the terminal evidence, the analysis
+and instructions for repeating this demonstration.

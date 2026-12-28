@@ -1,0 +1,216 @@
+{
+  "version": {
+    "name": "version",
+    "argv": [
+      "./lrz",
+      "--version"
+    ],
+    "elapsed_s": 0.003087833,
+    "offset_s": 0.189924737,
+    "pty": [
+      [
+        0.001566861,
+        "+ exec ./lrz --version\r\n"
+      ],
+      [
+        0.002350411,
+        "lorenz-blake3-cipher 0.1.0\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz --version\r\nlorenz-blake3-cipher 0.1.0\r\n",
+    "exit": 0,
+    "cpu_percent": 74.87451555832197,
+    "peak_rss_kib": 39708
+  },
+  "encrypt": {
+    "name": "encrypt",
+    "argv": [
+      "./lrz",
+      "encrypt",
+      "-k",
+      "key-A",
+      "-i",
+      "input.rgb",
+      "-o",
+      "photo.lrz",
+      "--width",
+      "451",
+      "--height",
+      "300",
+      "--channels",
+      "3"
+    ],
+    "elapsed_s": 0.039400807,
+    "offset_s": 0.193402752,
+    "pty": [
+      [
+        0.001736177,
+        "+ exec ./lrz encrypt -k key-A -i input.rgb -o photo.lrz --width 451 --height 300 --channels 3\r\n"
+      ],
+      [
+        0.038978192,
+        "wrote 406013 bytes (81 header + 405900 payload + 32 tag)\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz encrypt -k key-A -i input.rgb -o photo.lrz --width 451 --height 300 --channels 3\r\nwrote 406013 bytes (81 header + 405900 payload + 32 tag)\r\n",
+    "exit": 0,
+    "cpu_percent": 98.73401831591924,
+    "peak_rss_kib": 39708
+  },
+  "verify": {
+    "name": "verify",
+    "argv": [
+      "./lrz",
+      "verify",
+      "-k",
+      "key-A",
+      "-i",
+      "photo.lrz"
+    ],
+    "elapsed_s": 0.00325743,
+    "offset_s": 0.233375361,
+    "pty": [
+      [
+        0.001444385,
+        "+ exec ./lrz verify -k key-A -i photo.lrz\r\n"
+      ],
+      [
+        0.003033248,
+        "VERIFIED: authentication tag OK\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz verify -k key-A -i photo.lrz\r\nVERIFIED: authentication tag OK\r\n",
+    "exit": 0,
+    "cpu_percent": 88.68954973706265,
+    "peak_rss_kib": 40092
+  },
+  "decrypt": {
+    "name": "decrypt",
+    "argv": [
+      "./lrz",
+      "decrypt",
+      "-k",
+      "key-A",
+      "-i",
+      "photo.lrz",
+      "-o",
+      "out.rgb"
+    ],
+    "elapsed_s": 0.040083002,
+    "offset_s": 0.237037962,
+    "pty": [
+      [
+        0.001368889,
+        "+ exec ./lrz decrypt -k key-A -i photo.lrz -o out.rgb\r\n"
+      ],
+      [
+        0.039753056,
+        "wrote 405900 decrypted bytes\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz decrypt -k key-A -i photo.lrz -o out.rgb\r\nwrote 405900 decrypted bytes\r\n",
+    "exit": 0,
+    "cpu_percent": 97.15589665664262,
+    "peak_rss_kib": 40092
+  },
+  "wrong": {
+    "name": "wrong",
+    "argv": [
+      "./lrz",
+      "decrypt",
+      "-k",
+      "key-B",
+      "-i",
+      "photo.lrz",
+      "-o",
+      "wrong.rgb"
+    ],
+    "elapsed_s": 0.003115676,
+    "offset_s": 0.277899094,
+    "pty": [
+      [
+        0.001611226,
+        "+ exec ./lrz decrypt -k key-B -i photo.lrz -o wrong.rgb\r\n"
+      ],
+      [
+        0.002939617,
+        "error: decryption failed (authentication tag mismatch or corrupt container)\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz decrypt -k key-B -i photo.lrz -o wrong.rgb\r\nerror: decryption failed (authentication tag mismatch or corrupt container)\r\n",
+    "exit": 1,
+    "cpu_percent": 91.8580751015189,
+    "peak_rss_kib": 40476
+  },
+  "wrong_absence": {
+    "name": "wrong_absence",
+    "argv": [
+      "test",
+      "!",
+      "-e",
+      "wrong.rgb"
+    ],
+    "elapsed_s": 0.003402439,
+    "offset_s": 0.281427055,
+    "pty": [
+      [
+        0.001210043,
+        "+ exec test '!' -e wrong.rgb\r\n"
+      ]
+    ],
+    "output": "+ exec test '!' -e wrong.rgb\r\n",
+    "exit": 0,
+    "cpu_percent": 57.95842335454066,
+    "peak_rss_kib": 40476
+  },
+  "modified": {
+    "name": "modified",
+    "argv": [
+      "./lrz",
+      "decrypt",
+      "-k",
+      "key-A",
+      "-i",
+      "copy.lrz",
+      "-o",
+      "copy.rgb"
+    ],
+    "elapsed_s": 0.002743028,
+    "offset_s": 0.28610324,
+    "pty": [
+      [
+        0.001370552,
+        "+ exec ./lrz decrypt -k key-A -i copy.lrz -o copy.rgb\r\n"
+      ],
+      [
+        0.002616514,
+        "error: decryption failed (authentication tag mismatch or corrupt container)\r\n"
+      ]
+    ],
+    "output": "+ exec ./lrz decrypt -k key-A -i copy.lrz -o copy.rgb\r\nerror: decryption failed (authentication tag mismatch or corrupt container)\r\n",
+    "exit": 1,
+    "cpu_percent": 93.50980011870095,
+    "peak_rss_kib": 40860
+  },
+  "modified_absence": {
+    "name": "modified_absence",
+    "argv": [
+      "test",
+      "!",
+      "-e",
+      "copy.rgb"
+    ],
+    "elapsed_s": 0.002172007,
+    "offset_s": 0.289238444,
+    "pty": [
+      [
+        0.001407774,
+        "+ exec test '!' -e copy.rgb\r\n"
+      ]
+    ],
+    "output": "+ exec test '!' -e copy.rgb\r\n",
+    "exit": 0,
+    "cpu_percent": 94.15255107373042,
+    "peak_rss_kib": 40860
+  }
+}
