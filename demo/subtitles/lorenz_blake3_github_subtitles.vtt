@@ -1,71 +1,90 @@
 WEBVTT
 
 1
-00:00:00.100 --> 00:00:04.140
-Can we recover every byte of this photograph,
-and what happens with the wrong key?
+00:00:00.750 --> 00:00:02.908
+Look at the light in Chelsea’s eye.
 
 2
-00:00:04.300 --> 00:00:08.540
-Our test photograph is Chelsea, a public
-domain image from scikit-image.
+00:00:08.240 --> 00:00:12.604
+Up close, a pixel is just three
+numbers. One byte for each color.
 
 3
-00:00:08.700 --> 00:00:13.240
-Read left to right, one pixel at a time.
-Each color sample takes one byte.
+00:00:14.240 --> 00:00:17.911
+Read the colors in order, across
+every row, and the whole picture
 
 4
-00:00:13.400 --> 00:00:17.640
-Here is the recorded encryption command. Key
-A is a temporary file name.
+00:00:17.936 --> 00:00:22.273
+takes four hundred and five
+thousand, nine hundred bytes.
 
 5
-00:00:17.800 --> 00:00:22.440
-We reshape only the encrypted payload into a
-color grid to see its byte values.
+00:00:22.940 --> 00:00:28.008
+Fixed-point arithmetic makes this path
+repeatable. The secret comes from a key.
 
 6
-00:00:22.600 --> 00:00:28.040
-The photograph favors certain byte values. The payload
-histogram is much flatter on the same scale.
+00:00:28.940 --> 00:00:31.437
+Watch the actual Rust command finish.
 
 7
-00:00:28.200 --> 00:00:33.240
-Entropy approaches eight bits per byte here.
-Neighboring samples show little linear correlation.
+00:00:31.462 --> 00:00:35.565
+Now we can lay out the encrypted
+bytes in the same rectangle.
 
 8
-00:00:33.400 --> 00:00:38.340
-The header leaves the dimensions visible. A keyed tag
-covers the header and the payload together.
+00:00:36.240 --> 00:00:38.832
+The container keeps the dimensions visible.
 
 9
-00:00:38.500 --> 00:00:44.540
-With key A, authentication succeeds. The program
-reverses the transformations and writes the raster.
+00:00:38.857 --> 00:00:42.988
+A tag authenticates the header
+and the encrypted bytes together.
 
 10
-00:00:44.700 --> 00:00:50.040
-All four hundred and five thousand nine hundred bytes
-match. We also checked both raster digests.
+00:00:43.640 --> 00:00:46.053
+The original favors certain values.
 
 11
-00:00:50.200 --> 00:00:54.840
-Now we keep the very same container and
-switch to key B. Authentication fails.
+00:00:46.078 --> 00:00:49.970
+On the same scale the encrypted
+counts look almost level.
 
 12
-00:00:55.000 --> 00:01:00.340
-The failed command created no output file. The
-earlier successful recovery stayed intact.
+00:00:50.640 --> 00:00:53.791
+With the right key, decryption
+checks the tag again,
 
 13
-00:01:00.500 --> 00:01:06.340
-In a separate local test we change one payload byte
-in a copy. The original key now fails too.
+00:00:53.816 --> 00:00:57.094
+reverses the transformations,
+and writes the picture.
 
 14
-00:01:06.500 --> 00:01:10.940
-These results document behavior on tested
-inputs. They do not prove security.
+00:00:57.740 --> 00:01:00.712
+We compared every byte. Zero differences.
+
+15
+00:01:02.240 --> 00:01:06.988
+Keep the file. Change only the key.
+This time, authentication fails.
+
+16
+00:01:07.640 --> 00:01:10.241
+The same container gives us two outcomes.
+
+17
+00:01:10.266 --> 00:01:14.071
+An exact copy on the left.
+No image on the right.
+
+18
+00:01:14.740 --> 00:01:20.384
+Change one payload byte in a separate copy,
+and even the original key fails the check.
+
+19
+00:01:21.040 --> 00:01:24.529
+These are measured results.
+They don’t prove security.

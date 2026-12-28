@@ -1,31 +1,55 @@
-# Recorded demonstration
+# Shot list
 
-| Start | View | Duration |
+Times are minutes and seconds. The terminal shots use the original PTY event offsets. Movement in the mathematical and schematic sequences is illustrative.
+
+## Flagship
+
+| Start | End | Shot |
 |---|---|---|
-| 00:00.0 | cover | 4.5 s |
-| 00:04.5 | origin | 12.3 s |
-| 00:16.8 | host | 11.6 s |
-| 00:28.4 | input | 10.7 s |
-| 00:39.1 | channels | 6.1 s |
-| 00:45.2 | bytes | 10.3 s |
-| 00:55.5 | orbit | 18.9 s |
-| 01:14.4 | stream | 12.7 s |
-| 01:27.1 | encrypt | 10.6 s |
-| 01:37.7 | pipeline | 17.2 s |
-| 01:54.9 | payload | 10.1 s |
-| 02:05.0 | hist | 11.9 s |
-| 02:16.9 | metrics | 11.4 s |
-| 02:28.3 | perf | 11.7 s |
-| 02:40.0 | container | 10.4 s |
-| 02:50.4 | decrypt | 12.8 s |
-| 03:03.2 | recovery | 5.8 s |
-| 03:09.0 | digests | 12.3 s |
-| 03:21.3 | wrong | 10.8 s |
-| 03:32.1 | compare | 10.9 s |
-| 03:43.0 | modified | 11.2 s |
-| 03:54.2 | corpus | 12.0 s |
-| 04:06.2 | outcomes | 15.1 s |
-| 04:21.3 | archive | 6.7 s |
-| 04:28.0 | spread | 12.3 s |
-| 04:40.3 | limits | 9.9 s |
-| 04:50.2 | end | 6.8 s |
+| 00:00.0 | 00:08.0 | intro |
+| 00:08.0 | 00:14.0 | zoom |
+| 00:14.0 | 00:22.7 | planes |
+| 00:22.7 | 00:28.7 | curve |
+| 00:28.7 | 00:36.0 | encrypt |
+| 00:36.0 | 00:43.4 | pack |
+| 00:43.4 | 00:50.4 | hist |
+| 00:50.4 | 00:57.5 | accept |
+| 00:57.5 | 01:02.0 | equal |
+| 01:02.0 | 01:07.4 | reject |
+| 01:07.4 | 01:14.5 | compare |
+| 01:14.5 | 01:20.8 | tamper |
+| 01:20.8 | 01:25.3 | limits |
+
+## Research film
+
+| Start | End | Shot |
+|---|---|---|
+| 00:00.0 | 00:08.0 | intro |
+| 00:08.0 | 00:18.5 | origin |
+| 00:18.5 | 00:28.1 | host |
+| 00:28.1 | 00:35.6 | photo |
+| 00:35.6 | 00:41.6 | zoom |
+| 00:41.6 | 00:50.1 | bytes |
+| 00:50.1 | 00:58.8 | planes |
+| 00:58.8 | 01:13.3 | curve |
+| 01:13.3 | 01:32.0 | mask |
+| 01:32.0 | 01:47.9 | pipeline |
+| 01:47.9 | 01:55.2 | encrypt |
+| 01:55.2 | 02:01.8 | reveal |
+| 02:01.8 | 02:16.2 | pack |
+| 02:16.2 | 02:30.0 | hist |
+| 02:30.0 | 02:39.2 | corr |
+| 02:39.2 | 02:46.8 | time |
+| 02:46.8 | 02:53.1 | verify |
+| 02:53.1 | 03:00.2 | accept |
+| 03:00.2 | 03:04.7 | equal |
+| 03:04.7 | 03:12.8 | hash |
+| 03:12.8 | 03:18.2 | reject |
+| 03:18.2 | 03:25.3 | compare |
+| 03:25.3 | 03:31.6 | tamper |
+| 03:31.6 | 03:46.6 | population |
+| 03:46.6 | 04:04.1 | archive |
+| 04:04.1 | 04:18.1 | ranges |
+| 04:18.1 | 04:24.8 | findings |
+| 04:24.8 | 04:34.6 | limits |
+| 04:34.6 | 04:41.6 | end |

@@ -1,198 +1,110 @@
-# English transcript
+# One image, two keys
 
-**00:00 · cover**
-Can we recover every byte of this photograph, and what happens with the wrong key?
+English narration. The opening shows Chelsea, a tabby cat. The camera approaches her iris. Encrypted bytes fill the same frame with a multicolored pattern. After verification the photograph returns. The rejected output frame stays empty.
 
-**00:04 · origin**
-The Lorenz–BLAKE3 project grew out of Podder and Deb’s work on rearranging image rows and columns.
+## Flagship
 
-**00:10 · origin**
-Here we follow the decoded bytes through a Rust program that also authenticates the image geometry.
+**00:00.8**  Look at the light in Chelsea’s eye.
 
-**00:16 · host**
-This is an edited replay of a recorded terminal session. The revision appears at the top.
+**00:08.3**  Up close, a pixel is just three numbers. One byte for each color.
 
-**00:22 · host**
-The Rust command runs on the processor. The laptop’s graphics card plays no part in encryption.
+**00:14.3**  Read the colors in order, across every row, and the whole picture takes four hundred and five thousand, nine hundred bytes.
 
-**00:28 · input**
-Our test photograph is Chelsea, a public domain image from scikit-image.
+**00:23.0**  Fixed-point arithmetic makes this path repeatable. The secret comes from a key.
 
-**00:33 · input**
-The file on disk is a compressed PNG. Its digest identifies that specific file.
+**00:29.0**  Watch the actual Rust command finish. Now we can lay out the encrypted bytes in the same rectangle.
 
-**00:39 · channels**
-Decoding gives us red, green and blue samples for each pixel. Here are the three channels separately.
+**00:36.3**  The container keeps the dimensions visible. A tag authenticates the header and the encrypted bytes together.
 
-**00:45 · bytes**
-Read left to right, one pixel at a time. Each color sample takes one byte.
+**00:43.7**  The original favors certain values. On the same scale the encrypted counts look almost level.
 
-**00:50 · bytes**
-Multiplying width by height by three gives the size of the buffer that Rust receives.
+**00:50.7**  With the right key, decryption checks the tag again, reverses the transformations, and writes the picture.
 
-**00:55 · orbit**
-The curved trace comes from a separate run of the project's Lorenz function with a public seed.
+**00:57.8**  We compared every byte. Zero differences.
 
-**01:00 · orbit**
-We discard the first thousand steps and plot the next four thousand and ninety-six in the X Z plane.
+**01:02.3**  Keep the file. Change only the key. This time, authentication fails.
 
-**01:07 · orbit**
-Fixed point arithmetic makes the steps repeatable. A complicated trajectory alone cannot supply secret randomness.
+**01:07.7**  The same container gives us two outcomes. An exact copy on the left. No image on the right.
 
-**01:14 · stream**
-During encryption the program derives a private starting value. No state from that run appears here.
+**01:14.8**  Change one payload byte in a separate copy, and even the original key fails the check.
 
-**01:20 · stream**
-Keyed BLAKE3 takes the trajectory bytes, a domain label and an initialization vector to generate a mask.
+**01:21.1**  These are measured results. They don’t prove security.
 
-**01:27 · encrypt**
-Here is the recorded encryption command. Key A is a temporary file name.
 
-**01:31 · encrypt**
-The shell trace shows the dimensions we supplied. The program reports the number of bytes it wrote.
+## Research film
 
-**01:37 · pipeline**
-This diagram explains the source code. The command only reports completion of the whole operation.
+**00:00.8**  Look at the light in Chelsea’s eye.
 
-**01:43 · pipeline**
-First the program masks and substitutes byte values. Then it rearranges their positions.
+**00:08.3**  Podder and Deb explored rearranging rows and columns. This experiment works on bytes and checks what comes back before it releases a picture.
 
-**01:49 · pipeline**
-Feedback runs in both directions before a final mixing step and authentication.
+**00:18.8**  We recorded the Rust program on a laptop. The processor did the encryption. The terminal replays are slowed down so you can follow them.
 
-**01:54 · payload**
-We reshape only the encrypted payload into a color grid to see its byte values.
+**00:28.4**  Chelsea belongs to a public collection of test images. On disk, this is a compressed PNG.
 
-**02:00 · payload**
-The preview leaves out the header and the tag. Decryption needs the entire container.
+**00:35.9**  Up close, a pixel is just three numbers. One byte for each color.
 
-**02:05 · hist**
-The photograph favors certain byte values. The payload histogram is much flatter on the same scale.
+**00:41.9**  In this patch, the red sample is one hundred and fifty-eight. Green is one hundred and twenty-three. Blue is sixty-five.
 
-**02:11 · hist**
-Each bar counts one of the two hundred and fifty-six possible values across all three channels.
+**00:50.4**  Read the colors in order, across every row, and the whole picture takes four hundred and five thousand, nine hundred bytes.
 
-**02:16 · metrics**
-Entropy approaches eight bits per byte here. Neighboring samples show little linear correlation.
+**00:59.1**  We gave it a public starting value for this shot. After a thousand steps, we kept the next four thousand and ninety-six.
 
-**02:22 · metrics**
-We also average the absolute correlations, so opposite signs cannot cancel each other out.
+**01:07.6**  Fixed-point arithmetic makes this path repeatable. The secret comes from a key.
 
-**02:28 · perf**
-The timing includes launching the command and reading and writing files. Decoding happened earlier.
+**01:13.6**  For the real run, the program draws a fresh nonce and initialization vector. The nonce helps derive separate keys and a starting value.
 
-**02:34 · perf**
-The memory figure is the child process peak, including startup. These measurements describe one run.
+**01:23.6**  Keyed BLAKE3 takes a label, the vector and bytes from the trajectory. Its output supplies a mask as long as the picture.
 
-**02:40 · container**
-The header leaves the dimensions visible. A keyed tag covers the header and the payload together.
+**01:32.3**  The program combines the mask with the image and substitutes byte values. Then it shuffles their positions.
 
-**02:45 · container**
-The header and tag add a hundred and thirteen bytes, regardless of the raster size.
+**01:39.9**  Feedback passes through the sequence in both directions. A final mix with the initialization vector completes the payload.
 
-**02:50 · decrypt**
-With key A, authentication succeeds. The program reverses the transformations and writes the raster.
+**01:48.2**  Watch the actual Rust command finish. Now we can lay out the encrypted bytes in the same rectangle.
 
-**02:56 · decrypt**
-The separate verification command checks the tag. Decryption checks it again before releasing any bytes.
+**01:55.5**  The dividing line compares the two buffers. The command only reports the finished result.
 
-**03:03 · recovery**
-All four hundred and five thousand nine hundred bytes match. We also checked both raster digests.
+**02:02.1**  The container keeps the dimensions visible. A tag authenticates the header and the encrypted bytes together.
 
-**03:09 · digests**
-Zero mean squared error gives infinite peak signal to noise ratio under the usual convention.
+**02:09.5**  The extra hundred and thirteen bytes include the nonce, the initialization vector, and the tag.
 
-**03:14 · digests**
-This comparison covers the decoded pixels. It says nothing about reproducing the original compressed file.
+**02:16.5**  The original favors certain values. On the same scale the encrypted counts look almost level.
 
-**03:21 · wrong**
-Now we keep the very same container and switch to key B. Authentication fails.
+**02:23.5**  That’s what the entropy estimate captures. It describes how often each byte value occurs.
 
-**03:26 · wrong**
-The error mentions a tag mismatch or a corrupt container. The process exits with status one.
+**02:30.3**  In Chelsea’s photograph, nearby pixels tend to have similar colors. In this payload the linear correlations are close to zero.
 
-**03:32 · compare**
-The failed command created no output file. The earlier successful recovery stayed intact.
+**02:39.5**  The stopwatch includes launching the program and reading and writing files. We decoded the photograph separately.
 
-**03:37 · compare**
-That distinction matters. A rejected request produces no picture to display.
+**02:47.1**  First we ask the program to check the tag on its own. The exit status is zero.
 
-**03:43 · modified**
-In a separate local test we change one payload byte in a copy. The original key now fails too.
+**02:53.4**  With the right key, decryption checks the tag again, reverses the transformations, and writes the picture.
 
-**03:49 · modified**
-The file check confirms that this second rejection also released no image.
+**03:00.5**  We compared every byte. Zero differences.
 
-**03:54 · corpus**
-Now we switch to historical records for six collections. This is a separate evaluation.
+**03:05.0**  The two raster digests match as well. With zero squared error, the peak signal to noise ratio is infinite.
 
-**03:59 · corpus**
-Most images came from BOSSbase. The selected raw photographs account for most of the decoded bytes.
+**03:13.1**  Keep the file. Change only the key. This time, authentication fails.
 
-**04:06 · outcomes**
-All ten thousand four hundred and seventy-six records report exact raster recovery and three successful rejection checks.
+**03:18.5**  The same container gives us two outcomes. An exact copy on the left. No image on the right.
 
-**04:14 · outcomes**
-For camera files the recovery target was the decoded color image. The original sensor data was outside that test.
+**03:25.6**  Change one payload byte in a separate copy, and even the original key fails the check.
 
-**04:21 · archive**
-These collection means give each image equal weight within its group. The overall mean heavily reflects BOSSbase.
+**03:31.9**  Now we leave this one photograph and turn to an earlier evaluation across six collections.
 
-**04:28 · spread**
-The paired measures describe how often bytes changed and the average size of the change.
+**03:38.6**  One collection supplies most of the images. A much smaller set of camera files supplies most of the decoded bytes.
 
-**04:33 · spread**
-The bars show the middle ninety percent of archived observations. A fresh randomness comparison changes the experiment.
+**03:46.9**  All ten thousand four hundred and seventy-six records report exact recovery. Each also records rejection for three separate changes.
 
-**04:40 · limits**
-These results document behavior on tested inputs. They do not prove security.
+**03:57.4**  For the camera files, recovery means eight-bit color samples. It leaves out the sensor mosaic.
 
-**04:45 · limits**
-The independent contribution of the Lorenz component remains an open question.
+**04:04.4**  These are distributions across the archived images. The middle mark is the median.
 
-**04:50 · end**
-The repository includes the terminal evidence, the analysis and instructions for repeating this demonstration.
+**04:10.5**  The paired measures describe how many bytes changed, and by how much. Only the controlled trials appear here.
 
-## Short edition
+**04:18.4**  The historical average gives every picture one vote. A different weighting gives a different answer.
 
-**00:00 · cover**
-Can we recover every byte of this photograph, and what happens with the wrong key?
+**04:25.1**  These are measured results. They don’t prove security.
 
-**00:04 · input**
-Our test photograph is Chelsea, a public domain image from scikit-image.
+**04:29.6**  What the Lorenz component adds on its own remains an open question.
 
-**00:08 · bytes**
-Read left to right, one pixel at a time. Each color sample takes one byte.
-
-**00:13 · encrypt**
-Here is the recorded encryption command. Key A is a temporary file name.
-
-**00:17 · payload**
-We reshape only the encrypted payload into a color grid to see its byte values.
-
-**00:22 · hist**
-The photograph favors certain byte values. The payload histogram is much flatter on the same scale.
-
-**00:28 · metrics**
-Entropy approaches eight bits per byte here. Neighboring samples show little linear correlation.
-
-**00:33 · container**
-The header leaves the dimensions visible. A keyed tag covers the header and the payload together.
-
-**00:38 · decrypt**
-With key A, authentication succeeds. The program reverses the transformations and writes the raster.
-
-**00:44 · recovery**
-All four hundred and five thousand nine hundred bytes match. We also checked both raster digests.
-
-**00:50 · wrong**
-Now we keep the very same container and switch to key B. Authentication fails.
-
-**00:54 · compare**
-The failed command created no output file. The earlier successful recovery stayed intact.
-
-**01:00 · modified**
-In a separate local test we change one payload byte in a copy. The original key now fails too.
-
-**01:06 · limits**
-These results document behavior on tested inputs. They do not prove security.
+**04:34.9**  The repository includes the commands, the measurements and the footage you need to follow this run.

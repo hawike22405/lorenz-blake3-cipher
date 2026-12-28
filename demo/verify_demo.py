@@ -9,7 +9,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from record_demo import sha, metrics
+
+from record_demo import metrics, sha
 
 
 def load(path):
@@ -57,6 +58,30 @@ def check_evidence():
         assert math.isclose(entropy, s["entropy"])
     assert stats["input"] == stats["recovered"]
     print("Public log, size, digest, histogram, entropy and status checks passed.")
+    for key in ("wrong", "modified"):
+        assert auth[key]["exit"] == events[key]["exit"] == 1
+    assert auth["accepted"]["exit"] == events["decrypt"]["exit"] == 0
+    assert (
+        sha(Path("film/studio.png").read_bytes())
+        == "7831db43b6853279ceda94d47067c11b1fb1ac2c4f6da0d2d606516c9dfe9aca"
+    )
+    for edit in ("full", "github"):
+        plan = load("film/" + edit + ".json")
+        start = 0
+        script = []
+        for shot in plan:
+            assert shot["start"] == start and shot["end"] > start
+            for cue in shot["cues"]:
+                assert start <= cue["start"] < cue["end"] <= shot["end"]
+                script.append(cue["text"])
+                start = cue["end"]
+            start = shot["end"]
+        expected = [
+            s.split("|", 1)[1]
+            for s in Path("film/lines.txt").read_text().splitlines()
+            if edit == "full" or s.startswith("*")
+        ]
+        assert script == expected
     if "--media" not in sys.argv:
         return
     blob = Path("captures/photo.lrz").read_bytes()
@@ -67,20 +92,21 @@ def check_evidence():
         assert a.tobytes() == (blob[81:-32] if name == "payload" else buf)
         for k, val in metrics(a).items():
             np.testing.assert_allclose(val, stats[name][k], rtol=1e-10, atol=1e-12)
-    gif = Image.open("output/lorenz_blake3_preview.gif")
+    outdir = Path("build/remaster/out" if "--staged" in sys.argv else "output")
+    gif = Image.open(outdir / "lorenz_blake3_preview.gif")
     assert gif.size == (960, 540) and gif.info["loop"] == 0
     elapsed = 0
     for j in range(gif.n_frames):
         gif.seek(j)
         elapsed += gif.info["duration"]
     assert elapsed == 16000
-    for edit, fps in [("github", 30), ("full", 60)]:
-        path = f"output/lorenz_blake3_{edit}_demo.mp4"
+    for edit, fps in [("github", 30), ("full", 30)]:
+        path = outdir / f"lorenz_blake3_{edit}_demo.mp4"
         stem = "lorenz_blake3_" + ("github_" if edit == "github" else "") + "subtitles"
         sub = Path("subtitles", stem + ".srt").read_text()
         assert all(len(row.splitlines()) <= 4 for row in sub.strip().split("\n\n"))
         for ext in (".vtt", ".srt"):
-            assert Path("output", stem + ext).read_bytes() == Path("subtitles", stem + ext).read_bytes()
+            assert Path(outdir, stem + ext).read_bytes() == Path("subtitles", stem + ext).read_bytes()
         streams = json.loads(
             subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", path])
         )["streams"]
@@ -88,7 +114,13 @@ def check_evidence():
         assert [r["codec_name"] for r in streams] == ["h264", "aac", "mov_text"]
         assert (v["width"], v["height"], v["avg_frame_rate"]) == (1920, 1080, f"{fps}/1")
         assert abs(float(v["duration"]) - float(a["duration"])) < 0.05
-        assert abs(float(v["duration"]) - float(s["duration"])) < 0.2
+        # Speech ends before the final visual hold. Check its timestamp against the manifest.
+        plan = load("film/" + edit + ".json")
+        assert abs(float(v["duration"]) - plan[-1]["end"]) < 0.02
+        assert abs(float(s["duration"]) - (plan[-1]["cues"][-1]["end"] + 0.145)) < 0.005
+        assert " ".join(" ".join(c.splitlines()[2:]) for c in sub.strip().split("\n\n")) == " ".join(
+            cue["text"] for row in plan for cue in row["cues"]
+        )
         out = subprocess.check_output(
             ["ffmpeg", "-v", "error", "-i", path, "-map", "0:s", "-f", "srt", "-"], text=True
         )

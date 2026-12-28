@@ -1,0 +1,158 @@
+[
+  {
+    "name": "intro",
+    "start": 0,
+    "cues": [
+      {
+        "start": 0.83,
+        "end": 2.763,
+        "text": "Look at the light in Chelsea’s eye."
+      }
+    ],
+    "end": 8
+  },
+  {
+    "name": "zoom",
+    "start": 8,
+    "cues": [
+      {
+        "start": 8.32,
+        "end": 12.459,
+        "text": "Up close, a pixel is just three numbers. One byte for each color."
+      }
+    ],
+    "end": 14
+  },
+  {
+    "name": "planes",
+    "start": 14,
+    "cues": [
+      {
+        "start": 14.32,
+        "end": 22.128,
+        "text": "Read the colors in order, across every row, and the whole picture takes four hundred and five thousand, nine hundred bytes."
+      }
+    ],
+    "end": 22.7
+  },
+  {
+    "name": "curve",
+    "start": 22.7,
+    "cues": [
+      {
+        "start": 23.02,
+        "end": 27.863,
+        "text": "Fixed-point arithmetic makes this path repeatable. The secret comes from a key."
+      }
+    ],
+    "end": 28.7
+  },
+  {
+    "name": "encrypt",
+    "start": 28.7,
+    "cues": [
+      {
+        "start": 29.02,
+        "end": 35.42,
+        "text": "Watch the actual Rust command finish. Now we can lay out the encrypted bytes in the same rectangle."
+      }
+    ],
+    "end": 36.0
+  },
+  {
+    "name": "pack",
+    "start": 36.0,
+    "cues": [
+      {
+        "start": 36.32,
+        "end": 42.843,
+        "text": "The container keeps the dimensions visible. A tag authenticates the header and the encrypted bytes together."
+      }
+    ],
+    "end": 43.4
+  },
+  {
+    "name": "hist",
+    "start": 43.4,
+    "cues": [
+      {
+        "start": 43.72,
+        "end": 49.825,
+        "text": "The original favors certain values. On the same scale the encrypted counts look almost level."
+      }
+    ],
+    "end": 50.4
+  },
+  {
+    "name": "accept",
+    "start": 50.4,
+    "cues": [
+      {
+        "start": 50.72,
+        "end": 56.949,
+        "text": "With the right key, decryption checks the tag again, reverses the transformations, and writes the picture."
+      }
+    ],
+    "end": 57.5
+  },
+  {
+    "name": "equal",
+    "start": 57.5,
+    "cues": [
+      {
+        "start": 57.82,
+        "end": 60.567,
+        "text": "We compared every byte. Zero differences."
+      }
+    ],
+    "end": 62.0
+  },
+  {
+    "name": "reject",
+    "start": 62.0,
+    "cues": [
+      {
+        "start": 62.32,
+        "end": 66.843,
+        "text": "Keep the file. Change only the key. This time, authentication fails."
+      }
+    ],
+    "end": 67.4
+  },
+  {
+    "name": "compare",
+    "start": 67.4,
+    "cues": [
+      {
+        "start": 67.72,
+        "end": 73.926,
+        "text": "The same container gives us two outcomes. An exact copy on the left. No image on the right."
+      }
+    ],
+    "end": 74.5
+  },
+  {
+    "name": "tamper",
+    "start": 74.5,
+    "cues": [
+      {
+        "start": 74.82,
+        "end": 80.239,
+        "text": "Change one payload byte in a separate copy, and even the original key fails the check."
+      }
+    ],
+    "end": 80.8
+  },
+  {
+    "name": "limits",
+    "start": 80.8,
+    "cues": [
+      {
+        "start": 81.12,
+        "end": 84.384,
+        "text": "These are measured results. They don’t prove security."
+      }
+    ],
+    "end": 85.3
+  }
+]
