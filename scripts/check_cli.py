@@ -14,6 +14,7 @@ with tempfile.TemporaryDirectory() as temp:
  (d/'extended').write_bytes(a+b'\0');out['extension_rejected']=call('verify','--key',d/'key','--input',d/'extended').returncode!=0
  out['metadata_mismatch_rejected']=enc(d/'bad',w=1,h=1,c=1).returncode!=0
  if not x.legacy:
+  assert out['roundtrip']
   assert not out['nonce_repeats'];assert out['extension_rejected'];assert out['metadata_mismatch_rejected']
   out['benchmarks']=[]
   for w,h in [(64,64),(256,256),(512,512)]:
