@@ -9,7 +9,9 @@ An experimental image-byte cipher built from a fixed-point Lorenz map and keyed 
 
 [![A photograph turns into ciphertext. Key A recovers the picture, while key B leaves the output empty.](demo/output/lorenz_blake3_preview.gif)](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)
 
-**[Watch the 85-second film](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)** · [Research walkthrough · 4:42](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_full_demo.mp4) · [Transcript](demo/narration.md) · [English captions](demo/subtitles/)
+**[Watch the 85-second film](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_github_demo.mp4)** · [Research walkthrough · 4:42](https://github.com/hawike22405/lorenz-blake3-cipher/releases/download/demo-remaster-b3f3ae8/lorenz_blake3_full_demo.mp4) · [Transcript](demo/narration.md) · [English captions](demo/subtitles/) 
+
+[![How it works](https://www.gitskins.com/api/badge/diagram?repo=hawike22405/lorenz-blake3-cipher)](https://www.gitskins.com/hawike22405/lorenz-blake3-cipher)
 
 The Rust CLI encrypts the 405,900 decoded bytes of a photograph. A tag covers the public image geometry and the encrypted payload. With the correct key, every recovered byte matched. A different key and a changed copy each returned exit 1 and produced no image.
 
